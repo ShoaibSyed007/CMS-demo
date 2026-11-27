@@ -5,9 +5,10 @@
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Ropstam Solutions
- * License:           GPL-2.0-or-later
- * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Author:            Syed Shoaib Akhtar
+ * Copyright:         Copyright (c) 2026 Syed Shoaib Akhtar. All rights reserved.
+ * License:           Proprietary - All Rights Reserved
+ * License URI:       https://github.com/ShoaibSyed007/CMS-demo/blob/main/LICENSE
  * Text Domain:       services-calculator
  * Domain Path:       /languages
  *
