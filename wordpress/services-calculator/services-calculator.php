@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Services Pricing Calculator
  * Description:       Registers a Services post type with pricing metadata and renders an interactive, accessible pricing calculator through the [services_calculator] shortcode.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Syed Shoaib Akhtar
@@ -19,7 +19,7 @@ namespace Ropstam\ServicesCalculator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 define( __NAMESPACE__ . '\PLUGIN_FILE', __FILE__ );
 define( __NAMESPACE__ . '\PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -28,6 +28,7 @@ define( __NAMESPACE__ . '\PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 require_once PLUGIN_PATH . 'includes/class-post-type.php';
 require_once PLUGIN_PATH . 'includes/class-meta-fields.php';
 require_once PLUGIN_PATH . 'includes/class-shortcode.php';
+require_once PLUGIN_PATH . 'includes/class-admin-page.php';
 
 /**
  * Wires the plugin's components to WordPress.
@@ -68,6 +69,13 @@ final class Plugin {
 	private $shortcode;
 
 	/**
+	 * Admin reference page component.
+	 *
+	 * @var Admin_Page
+	 */
+	private $admin_page;
+
+	/**
 	 * Returns the shared plugin instance.
 	 *
 	 * @since 1.0.0
@@ -91,6 +99,7 @@ final class Plugin {
 		$this->post_type   = new Post_Type();
 		$this->meta_fields = new Meta_Fields();
 		$this->shortcode   = new Shortcode();
+		$this->admin_page  = new Admin_Page();
 	}
 
 	/**
@@ -104,6 +113,10 @@ final class Plugin {
 		$this->post_type->register_hooks();
 		$this->meta_fields->register_hooks();
 		$this->shortcode->register_hooks();
+
+		if ( is_admin() ) {
+			$this->admin_page->register_hooks();
+		}
 	}
 
 	/**

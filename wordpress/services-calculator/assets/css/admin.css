@@ -1,0 +1,193 @@
+/**
+ * Services Pricing Calculator — admin "How It Works" page.
+ *
+ * Scoped under .rspc-admin so nothing here affects the rest of wp-admin.
+ * Colours follow the WordPress admin palette rather than introducing a new one.
+ */
+
+.rspc-admin {
+	--rspc-admin-blue: #2271b1;
+	--rspc-admin-line: #dcdcde;
+	--rspc-admin-muted: #646970;
+	--rspc-admin-bg: #f6f7f7;
+	--rspc-admin-ok: #00a32a;
+	--rspc-admin-warn: #dba617;
+
+	max-width: 920px;
+}
+
+.rspc-admin__lede {
+	color: var(--rspc-admin-muted);
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 0.5em 0 1.5em;
+	max-width: 70ch;
+}
+
+/** Status panel */
+
+.rspc-admin .rspc-status {
+	background: #fff;
+	border: 1px solid var(--rspc-admin-line);
+	border-left-width: 4px;
+	border-radius: 4px;
+	margin-bottom: 20px;
+	padding: 14px 18px;
+}
+
+.rspc-admin .rspc-status--ok {
+	border-left-color: var(--rspc-admin-ok);
+}
+
+.rspc-admin .rspc-status--warn {
+	border-left-color: var(--rspc-admin-warn);
+}
+
+.rspc-admin .rspc-status__headline {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 2px;
+}
+
+.rspc-admin .rspc-status__detail {
+	color: var(--rspc-admin-muted);
+	margin: 0;
+}
+
+/** Cards */
+
+.rspc-admin .rspc-card {
+	background: #fff;
+	border: 1px solid var(--rspc-admin-line);
+	border-radius: 4px;
+	margin-bottom: 20px;
+	padding: 4px 20px 18px;
+}
+
+.rspc-admin .rspc-card h2 {
+	border-bottom: 1px solid var(--rspc-admin-line);
+	font-size: 16px;
+	margin: 16px 0 14px;
+	padding-bottom: 10px;
+}
+
+.rspc-admin .rspc-card h3 {
+	font-size: 13px;
+	letter-spacing: 0.02em;
+	margin: 18px 0 8px;
+	text-transform: uppercase;
+}
+
+/** Lists */
+
+.rspc-admin .rspc-steps,
+.rspc-admin .rspc-list {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.rspc-admin .rspc-steps li,
+.rspc-admin .rspc-list li {
+	line-height: 1.6;
+	margin-bottom: 10px;
+	max-width: 80ch;
+}
+
+.rspc-admin .rspc-steps li:last-child,
+.rspc-admin .rspc-list li:last-child {
+	margin-bottom: 0;
+}
+
+/** Tables */
+
+.rspc-admin .rspc-table {
+	border-radius: 4px;
+	margin-top: 4px;
+}
+
+.rspc-admin .rspc-table th {
+	font-weight: 600;
+}
+
+.rspc-admin .rspc-table td {
+	line-height: 1.55;
+	vertical-align: top;
+}
+
+.rspc-admin .rspc-table code {
+	background: var(--rspc-admin-bg);
+	font-size: 12px;
+}
+
+/** Shortcode field */
+
+.rspc-admin .rspc-copyfield {
+	background: var(--rspc-admin-bg);
+	font-size: 14px;
+	font-weight: 600;
+	max-width: 460px;
+	padding: 8px 10px;
+}
+
+/** Code sample */
+
+.rspc-admin .rspc-code {
+	background: #1d2327;
+	border-radius: 4px;
+	color: #f0f0f1;
+	font-size: 12px;
+	line-height: 1.6;
+	margin: 0;
+	overflow-x: auto;
+	padding: 14px 16px;
+}
+
+.rspc-admin .rspc-code code {
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	padding: 0;
+}
+
+/** FAQ */
+
+.rspc-admin .rspc-faq {
+	margin: 0;
+}
+
+.rspc-admin .rspc-faq dt {
+	font-weight: 600;
+	margin-top: 14px;
+}
+
+.rspc-admin .rspc-faq dt:first-child {
+	margin-top: 0;
+}
+
+.rspc-admin .rspc-faq dd {
+	color: var(--rspc-admin-muted);
+	line-height: 1.6;
+	margin: 3px 0 0;
+	max-width: 80ch;
+}
+
+/** Utilities */
+
+.rspc-admin .rspc-muted {
+	color: var(--rspc-admin-muted);
+}
+
+.rspc-admin .rspc-flag {
+	color: var(--rspc-admin-muted);
+	font-style: italic;
+}
+
+@media screen and (max-width: 782px) {
+	.rspc-admin .rspc-card {
+		padding: 4px 14px 14px;
+	}
+
+	.rspc-admin .rspc-copyfield {
+		max-width: 100%;
+	}
+}

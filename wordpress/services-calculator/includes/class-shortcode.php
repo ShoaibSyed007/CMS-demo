@@ -306,7 +306,7 @@ class Shortcode {
 	 *
 	 * @return \WP_Query
 	 */
-	private function query_services() {
+	public static function query_services() {
 		$args = array(
 			'post_type'              => Post_Type::POST_TYPE,
 			'post_status'            => 'publish',
@@ -355,7 +355,7 @@ class Shortcode {
 		$this->enqueue_assets();
 		++$this->instance;
 
-		$query = $this->query_services();
+		$query = self::query_services();
 
 		ob_start();
 
