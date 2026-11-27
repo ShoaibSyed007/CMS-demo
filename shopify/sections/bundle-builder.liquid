@@ -1,0 +1,376 @@
+{% comment %}
+  Renders a three-group bundle builder.
+
+  The merchant assigns one collection per group. The customer picks exactly one
+  available variant from each of the three groups; the running total is kept in
+  integer cents and the three variants are added to the cart in a single
+  `/cart/add.js` request that carries the shared `_bundle_id` and `_bundle_name`
+  line item properties.
+
+  Markup contract consumed by `assets/bundle-builder.js`:
+
+  - `bundle-builder` custom element root — holds the configuration data
+    attributes and owns the delegated `change` / `click` listeners.
+  - `[data-bundle-group]` fieldset per group.
+  - `[data-bundle-product]` list item per product, carrying `data-variant-id`
+    and `data-variant-price` when the product has a single variant.
+  - `[data-bundle-variant-select]` variant select for multi-variant products;
+    each option carries `data-variant-price` (cents) and
+    `data-variant-price-formatted` (money string).
+  - `[data-bundle-strings]` JSON script with the translated runtime strings.
+    Strings interpolated by JavaScript use `[[token]]` placeholders so that the
+    `t` filter leaves them intact.
+
+  This section declares no `presets`: the theme composes pages from Liquid
+  templates rather than JSON templates, so the section is rendered statically
+  from `templates/page.bundle-builder.liquid`.
+
+  The schema `class` adds the theme's own `block-container` utility to the
+  section wrapper, so the section inherits the theme's page width and margins
+  rather than defining its own.
+
+  The LiquidDoc tag is only supported in snippets and blocks (theme-check
+  UnsupportedDocTag), so this header is a plain comment.
+{% endcomment %}
+
+{%- liquid
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = 'bundle_builder.default_heading' | t
+  endif
+
+  assign heading_id = 'BundleBuilderHeading-' | append: section.id
+
+  assign bundle_name = section.settings.bundle_name
+  if bundle_name == blank
+    assign bundle_name = heading
+  endif
+  assign products_limit = section.settings.products_per_group
+  assign group_total = 3
+  assign ready_groups = 0
+-%}
+
+{%- capture groups_html -%}
+  {%- for group_index in (1..3) -%}
+    {%- liquid
+      case group_index
+        when 1
+          assign group_collection = section.settings.collection_1
+          assign group_label = section.settings.group_1_label
+        when 2
+          assign group_collection = section.settings.collection_2
+          assign group_label = section.settings.group_2_label
+        else
+          assign group_collection = section.settings.collection_3
+          assign group_label = section.settings.group_3_label
+      endcase
+
+      # A merchant-written label wins, then the collection name, then a
+      # generic fallback — collection handles rarely read well to customers.
+      if group_label == blank
+        assign group_label = group_collection.title
+      endif
+      if group_label == blank
+        assign group_label = 'bundle_builder.group_fallback_title' | t: number: group_index
+      endif
+
+      assign group_name = section.id | append: '-bundle-group-' | append: group_index
+      assign group_legend_id = 'BundleGroupLegend-' | append: section.id | append: '-' | append: group_index
+
+      assign available_products = 0
+      if group_collection != blank
+        for group_product in group_collection.products limit: products_limit
+          if group_product.available
+            assign available_products = available_products | plus: 1
+          endif
+        endfor
+      endif
+
+      if available_products > 0
+        assign ready_groups = ready_groups | plus: 1
+      endif
+    -%}
+
+    <fieldset class="bundle-group" data-bundle-group="{{ group_index }}">
+      <legend class="bundle-group__legend" id="{{ group_legend_id }}">
+        <span class="bundle-group__step" aria-hidden="true">{{ group_index }}</span>
+        <span class="bundle-group__heading">
+          <span class="bundle-group__step-label">
+            {{- 'bundle_builder.group_step' | t: number: group_index -}}
+          </span>
+          <span class="bundle-group__title">{{ group_label | escape }}</span>
+        </span>
+      </legend>
+
+      {%- if group_collection == blank -%}
+        <p class="bundle-group__empty">{{ 'bundle_builder.group_not_configured' | t }}</p>
+      {%- elsif group_collection.products.size == 0 -%}
+        <p class="bundle-group__empty">{{ 'bundle_builder.group_empty' | t }}</p>
+      {%- else -%}
+        <ul class="bundle-group__products" role="list">
+          {%- for product in group_collection.products limit: products_limit -%}
+            {%- liquid
+              assign first_available_variant = false
+              for variant in product.variants
+                if variant.available
+                  assign first_available_variant = variant
+                  break
+                endif
+              endfor
+
+              assign display_variant = first_available_variant | default: product.variants.first
+
+              assign has_variant_picker = false
+              if product.variants.size > 1
+                assign has_variant_picker = true
+              endif
+
+              assign radio_id = 'BundleProduct-' | append: section.id | append: '-' | append: group_index | append: '-' | append: product.id
+              assign select_id = 'BundleVariant-' | append: section.id | append: '-' | append: group_index | append: '-' | append: product.id
+              assign media_alt = product.featured_media.alt | default: product.title
+            -%}
+
+            <li
+              class="bundle-product{% unless product.available %} bundle-product--unavailable{% endunless %}"
+              data-bundle-product
+              data-product-id="{{ product.id }}"
+              data-product-title="{{ product.title | escape }}"
+              {%- unless has_variant_picker %}
+                data-variant-id="{{ display_variant.id }}"
+                data-variant-price="{{ display_variant.price }}"
+              {% endunless -%}
+            >
+              <input
+                class="bundle-product__radio"
+                type="radio"
+                id="{{ radio_id }}"
+                name="{{ group_name }}"
+                value="{{ product.id }}"
+                data-bundle-product-radio
+                {% unless product.available %}disabled{% endunless %}
+              >
+
+              <label class="bundle-product__label" for="{{ radio_id }}">
+                <span class="bundle-product__media">
+                  {%- if product.featured_media -%}
+                    {{
+                      product.featured_media
+                      | image_url: width: 600
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '160,240,320,480,600',
+                        sizes: '(min-width: 990px) 240px, (min-width: 750px) 30vw, 42vw',
+                        alt: media_alt,
+                        class: 'bundle-product__image'
+                    }}
+                  {%- else -%}
+                    <span class="bundle-product__image bundle-product__image--placeholder" aria-hidden="true">
+                      {{- 'product-1' | placeholder_svg_tag -}}
+                    </span>
+                  {%- endif -%}
+                </span>
+
+                <span class="bundle-product__details">
+                  <span class="bundle-product__title">{{ product.title | escape }}</span>
+                  <span class="bundle-product__price" data-bundle-product-price>
+                    {{- display_variant.price | money -}}
+                  </span>
+                  {%- unless product.available -%}
+                    <span class="bundle-product__badge">{{ 'bundle_builder.sold_out' | t }}</span>
+                  {%- endunless -%}
+                </span>
+              </label>
+
+              {%- if has_variant_picker -%}
+                <div class="bundle-product__variants">
+                  <label class="bundle-product__variant-label" for="{{ select_id }}">
+                    {{ 'bundle_builder.variant_label' | t }}
+                  </label>
+                  <select
+                    class="bundle-product__variant-select"
+                    id="{{ select_id }}"
+                    data-bundle-variant-select
+                    {% unless product.available %}disabled{% endunless %}
+                  >
+                    {%- for variant in product.variants -%}
+                      <option
+                        value="{{ variant.id }}"
+                        data-variant-price="{{ variant.price }}"
+                        data-variant-price-formatted="{{ variant.price | money | escape }}"
+                        {% if variant.id == display_variant.id %}selected{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                        {{- variant.title | escape }}{% unless variant.available %} &middot; {{ 'bundle_builder.sold_out' | t }}{% endunless -%}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </fieldset>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign is_ready = false
+  if ready_groups == group_total
+    assign is_ready = true
+  endif
+-%}
+
+<bundle-builder
+  class="bundle-builder"
+  role="region"
+  aria-labelledby="{{ heading_id }}"
+  data-section-id="{{ section.id }}"
+  data-group-total="{{ group_total }}"
+  data-ready="{{ is_ready }}"
+  data-bundle-name="{{ bundle_name | escape }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-cart-add-url="{{ routes.cart_add_url }}.js"
+  data-cart-url="{{ routes.cart_url }}"
+>
+  <div class="bundle-builder__header">
+    <p class="bundle-builder__eyebrow">{{ 'bundle_builder.eyebrow' | t }}</p>
+
+    <h2 class="bundle-builder__heading" id="{{ heading_id }}">{{ heading | escape }}</h2>
+
+    {%- if section.settings.subheading != blank -%}
+      <div class="bundle-builder__subheading">{{ section.settings.subheading }}</div>
+    {%- else -%}
+      <p class="bundle-builder__subheading">{{ 'bundle_builder.default_subheading' | t }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- unless is_ready -%}
+    <p class="bundle-builder__notice">{{ 'bundle_builder.unavailable' | t }}</p>
+
+    {%- if request.design_mode -%}
+      <p class="bundle-builder__notice bundle-builder__notice--editor">
+        {{ 'bundle_builder.editor_hint' | t: ready: ready_groups, total: group_total }}
+      </p>
+    {%- endif -%}
+  {%- endunless -%}
+
+  <div class="bundle-builder__groups">
+    {{ groups_html }}
+  </div>
+
+  <div class="bundle-builder__summary">
+    <div class="bundle-builder__summary-text">
+      <p class="bundle-builder__total">
+        <span class="bundle-builder__total-label">{{ 'bundle_builder.total' | t }}</span>
+        <span class="bundle-builder__total-value" data-bundle-total>{{ 0 | money }}</span>
+      </p>
+
+      <p class="bundle-builder__status" role="status" aria-live="polite" data-bundle-status></p>
+    </div>
+
+    <button
+      class="bundle-builder__submit"
+      type="button"
+      data-bundle-submit
+      {% unless is_ready %}disabled{% endunless %}
+    >
+      <span data-bundle-submit-text>{{ 'bundle_builder.add_bundle' | t }}</span>
+    </button>
+  </div>
+
+  <p class="bundle-builder__error" role="alert" data-bundle-error hidden></p>
+
+  <script type="application/json" data-bundle-strings>
+    {
+      "progress": {{ 'bundle_builder.status_progress' | t | json }},
+      "ready": {{ 'bundle_builder.status_ready' | t | json }},
+      "adding": {{ 'bundle_builder.status_adding' | t | json }},
+      "added": {{ 'bundle_builder.status_added' | t | json }},
+      "adding_label": {{ 'bundle_builder.adding' | t | json }},
+      "error_incomplete": {{ 'bundle_builder.error_incomplete' | t | json }},
+      "error_unavailable": {{ 'bundle_builder.error_unavailable' | t | json }},
+      "error_generic": {{ 'bundle_builder.error_generic' | t | json }}
+    }
+  </script>
+</bundle-builder>
+
+{{ 'bundle-builder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'bundle-builder.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "t:general.bundle_builder",
+  "tag": "section",
+  "class": "bundle-builder-section block-container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "t:labels.subheading"
+    },
+    {
+      "type": "text",
+      "id": "bundle_name",
+      "label": "t:labels.bundle_name",
+      "info": "t:info.bundle_name",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "header",
+      "content": "t:general.bundle_groups"
+    },
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "t:labels.bundle_group_1"
+    },
+    {
+      "type": "text",
+      "id": "group_1_label",
+      "label": "t:labels.bundle_group_1_label",
+      "info": "t:info.group_label",
+      "default": "Choose your base"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "t:labels.bundle_group_2"
+    },
+    {
+      "type": "text",
+      "id": "group_2_label",
+      "label": "t:labels.bundle_group_2_label",
+      "info": "t:info.group_label",
+      "default": "Add your main piece"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "t:labels.bundle_group_3"
+    },
+    {
+      "type": "text",
+      "id": "group_3_label",
+      "label": "t:labels.bundle_group_3_label",
+      "info": "t:info.group_label",
+      "default": "Finish the set"
+    },
+    {
+      "type": "range",
+      "id": "products_per_group",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "t:labels.products_per_group",
+      "default": 6
+    }
+  ]
+}
+{% endschema %}

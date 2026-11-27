@@ -1,0 +1,509 @@
+/**
+ * Bundle builder — sections/bundle-builder.liquid
+ *
+ * Scoped to the `bundle-builder` custom element so nothing here can leak into
+ * the rest of the theme. The palette is a self-contained blue ramp declared on
+ * the element rather than :root, so it never overrides theme tokens; only the
+ * page background and body text fall back to the theme's own variables.
+ */
+
+bundle-builder {
+  /* Blue ramp */
+  --bb-blue-50: #eff5ff;
+  --bb-blue-100: #dbe8fe;
+  --bb-blue-200: #bfd7fe;
+  --bb-blue-300: #93bbfd;
+  --bb-blue-400: #6096fa;
+  --bb-blue-500: #3b76f6;
+  --bb-blue-600: #2558eb;
+  --bb-blue-700: #1d44d8;
+  --bb-blue-800: #1e3baf;
+  --bb-blue-900: #1e368a;
+  --bb-blue-950: #172554;
+
+  --bb-ink: #0f1b3d;
+  --bb-muted: #5a6b92;
+  --bb-line: #d9e2f5;
+  --bb-surface: #ffffff;
+  --bb-danger: #b3202a;
+  --bb-danger-bg: #fdf0f1;
+
+  --bb-radius: 14px;
+  --bb-radius-sm: 10px;
+  --bb-gap: 1.25rem;
+  --bb-shadow-sm: 0 1px 2px rgba(23, 37, 84, 0.06);
+  --bb-shadow-md: 0 6px 16px -6px rgba(23, 37, 84, 0.18);
+  --bb-shadow-focus: 0 0 0 3px var(--bb-blue-200);
+
+  color: var(--bb-ink);
+  display: block;
+  margin-block: 3.5rem;
+}
+
+bundle-builder *,
+bundle-builder *::before,
+bundle-builder *::after {
+  box-sizing: border-box;
+}
+
+/** Header ----------------------------------------------------------------- */
+
+.bundle-builder__header {
+  margin-bottom: 2rem;
+  max-width: 62ch;
+}
+
+.bundle-builder__eyebrow {
+  align-items: center;
+  background-color: var(--bb-blue-50);
+  border: 1px solid var(--bb-blue-100);
+  border-radius: 999px;
+  color: var(--bb-blue-700);
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 0.8rem;
+  text-transform: uppercase;
+}
+
+.bundle-builder__heading {
+  color: var(--bb-blue-950);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.bundle-builder__subheading {
+  color: var(--bb-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin-block-start: 0.85rem;
+}
+
+.bundle-builder__subheading > :first-child {
+  margin-block-start: 0;
+}
+
+.bundle-builder__subheading > :last-child {
+  margin-block-end: 0;
+}
+
+/** Notices ---------------------------------------------------------------- */
+
+.bundle-builder__notice {
+  background-color: var(--bb-blue-50);
+  border: 1px solid var(--bb-blue-200);
+  border-left: 4px solid var(--bb-blue-500);
+  border-radius: var(--bb-radius-sm);
+  color: var(--bb-blue-900);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-block: 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.bundle-builder__notice--editor {
+  background-color: var(--bb-surface);
+  border-left-color: var(--bb-blue-300);
+  color: var(--bb-muted);
+}
+
+/** Groups ----------------------------------------------------------------- */
+
+.bundle-builder__groups {
+  display: grid;
+  gap: var(--bb-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bundle-group {
+  background-color: var(--bb-surface);
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  box-shadow: var(--bb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  min-width: 0;
+  padding: 1.4rem 1.25rem 1.25rem;
+}
+
+.bundle-group__legend {
+  align-items: center;
+  display: flex;
+  gap: 0.7rem;
+  padding: 0;
+  width: 100%;
+}
+
+/* The numbered token that anchors each step visually. */
+.bundle-group__step {
+  align-items: center;
+  background: linear-gradient(140deg, var(--bb-blue-500), var(--bb-blue-700));
+  border-radius: 50%;
+  box-shadow: 0 2px 6px -1px rgba(37, 88, 235, 0.45);
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.bundle-group__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.bundle-group__step-label {
+  color: var(--bb-blue-600);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bundle-group__title {
+  color: var(--bb-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.bundle-group__empty {
+  background-color: var(--bb-blue-50);
+  border: 1px dashed var(--bb-blue-200);
+  border-radius: var(--bb-radius-sm);
+  color: var(--bb-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+.bundle-group__products {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/** Product option --------------------------------------------------------- */
+
+.bundle-product {
+  background-color: var(--bb-surface);
+  border: 1.5px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+/*
+ * The radio stays in the accessibility tree and keeps native arrow-key
+ * navigation within the fieldset; the label provides the visible target.
+ */
+.bundle-product__radio {
+  accent-color: var(--bb-blue-600);
+  block-size: 1.125rem;
+  inline-size: 1.125rem;
+  inset-block-start: 0.95rem;
+  inset-inline-start: 0.9rem;
+  margin: 0;
+  position: absolute;
+}
+
+.bundle-product__label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem 0.9rem 0.85rem 2.6rem;
+}
+
+.bundle-product:has(.bundle-product__radio:not(:disabled)):hover {
+  background-color: var(--bb-blue-50);
+  border-color: var(--bb-blue-300);
+}
+
+.bundle-product:has(.bundle-product__radio:checked) {
+  background-color: var(--bb-blue-50);
+  border-color: var(--bb-blue-600);
+  box-shadow: var(--bb-shadow-md);
+}
+
+.bundle-product:has(.bundle-product__radio:focus-visible) {
+  border-color: var(--bb-blue-600);
+  box-shadow: var(--bb-shadow-focus);
+}
+
+.bundle-product--unavailable {
+  background-color: #fbfcfe;
+  opacity: 0.72;
+}
+
+.bundle-product--unavailable .bundle-product__label {
+  cursor: not-allowed;
+}
+
+.bundle-product__media {
+  display: block;
+  flex: 0 0 auto;
+  width: 66px;
+}
+
+.bundle-product__image {
+  aspect-ratio: 1;
+  background-color: var(--bb-blue-50);
+  border: 1px solid var(--bb-line);
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.bundle-product__image--placeholder svg {
+  height: 100%;
+  width: 100%;
+}
+
+.bundle-product__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.bundle-product__title {
+  color: var(--bb-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.bundle-product__price {
+  color: var(--bb-blue-700);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.bundle-product__badge {
+  align-self: flex-start;
+  background-color: #eef1f7;
+  border-radius: 4px;
+  color: var(--bb-muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-block-start: 0.15rem;
+  padding: 0.15rem 0.4rem;
+  text-transform: uppercase;
+}
+
+/** Variant picker --------------------------------------------------------- */
+
+.bundle-product__variants {
+  border-block-start: 1px solid var(--bb-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 0.9rem 0.8rem;
+}
+
+.bundle-product__variant-label {
+  color: var(--bb-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bundle-product__variant-select {
+  background-color: var(--bb-surface);
+  border: 1.5px solid var(--bb-line);
+  border-radius: 8px;
+  color: var(--bb-ink);
+  max-width: 100%;
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+
+.bundle-product__variant-select:hover:not(:disabled) {
+  border-color: var(--bb-blue-300);
+}
+
+.bundle-product__variant-select:focus-visible {
+  border-color: var(--bb-blue-600);
+  box-shadow: var(--bb-shadow-focus);
+  outline: none;
+}
+
+/** Summary ---------------------------------------------------------------- */
+
+.bundle-builder__summary {
+  align-items: center;
+  background: linear-gradient(135deg, var(--bb-blue-900), var(--bb-blue-700) 55%, var(--bb-blue-600));
+  border-radius: var(--bb-radius);
+  box-shadow: var(--bb-shadow-md);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: space-between;
+  margin-block-start: var(--bb-gap);
+  padding: 1.4rem 1.5rem;
+}
+
+.bundle-builder__summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.bundle-builder__total {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.bundle-builder__total-label {
+  color: var(--bb-blue-200);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bundle-builder__total-value {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.bundle-builder__status {
+  color: var(--bb-blue-100);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 1.3em;
+}
+
+.bundle-builder__submit {
+  background-color: #fff;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  color: var(--bb-blue-700);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  min-height: 3rem;
+  padding: 0.75rem 1.9rem;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.bundle-builder__submit:hover:not(:disabled) {
+  background-color: var(--bb-blue-50);
+  transform: translateY(-1px);
+}
+
+.bundle-builder__submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.bundle-builder__submit:focus-visible {
+  outline: 3px solid var(--bb-blue-200);
+  outline-offset: 3px;
+}
+
+.bundle-builder__submit:disabled {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: not-allowed;
+}
+
+.bundle-builder__submit[aria-busy='true'] {
+  cursor: progress;
+}
+
+/** Error ------------------------------------------------------------------ */
+
+.bundle-builder__error {
+  background-color: var(--bb-danger-bg);
+  border: 1px solid #f3c9cd;
+  border-left: 4px solid var(--bb-danger);
+  border-radius: var(--bb-radius-sm);
+  color: var(--bb-danger);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-block-start: 0.9rem;
+  padding: 0.85rem 1rem;
+}
+
+/** Responsive ------------------------------------------------------------- */
+
+@media screen and (max-width: 989px) {
+  .bundle-builder__groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  bundle-builder {
+    margin-block: 2.5rem;
+  }
+
+  .bundle-builder__summary {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .bundle-builder__submit {
+    width: 100%;
+  }
+
+  .bundle-group {
+    padding: 1.2rem 1rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bundle-product,
+  .bundle-builder__submit {
+    transition: none;
+  }
+
+  .bundle-builder__submit:hover:not(:disabled) {
+    transform: none;
+  }
+}

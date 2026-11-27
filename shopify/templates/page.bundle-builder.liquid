@@ -1,0 +1,14 @@
+{% comment %}
+  Alternate page template that renders the bundle builder.
+
+  Assign it to a page in the Shopify admin (Online Store > Pages > Theme
+  template) to preview and configure the section in the theme editor.
+{% endcomment %}
+
+{% block 'container' %}
+  <h1>{{ page.title }}</h1>
+
+  {{ page.content }}
+{% endblock %}
+
+{% section 'bundle-builder' %}
