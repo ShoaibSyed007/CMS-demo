@@ -8,5 +8,22 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "sections": {
+      "bundle-builder": {
+        "type": "bundle-builder",
+        "settings": {
+          "heading": "Build your bundle",
+          "bundle_name": "Build your bundle",
+          "collection_1": "bundle-group-1",
+          "group_1_label": "Choose your base",
+          "collection_2": "bundle-group-2",
+          "group_2_label": "Add your main piece",
+          "collection_3": "bundle-group-3",
+          "group_3_label": "Finish the set",
+          "products_per_group": 6
+        }
+      }
+    }
+  }
 }
