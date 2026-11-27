@@ -1,0 +1,58 @@
+PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Syed Shoaib Akhtar. All rights reserved.
+
+
+1. SCOPE
+
+   These terms cover the original work in this repository, which includes
+   but is not limited to:
+
+     - shopify/sections/bundle-builder.liquid
+     - shopify/assets/bundle-builder.css
+     - shopify/assets/bundle-builder.js
+     - shopify/templates/page.bundle-builder.liquid
+     - the bundle builder additions to shopify/locales/*.json
+     - the whole of wordpress/services-calculator/
+     - this README and repository configuration
+
+   Section 4 below describes third-party code that these terms do NOT
+   cover.
+
+
+2. GRANT
+
+   This source code is published solely so that it can be read and
+   evaluated as part of a technical assessment.
+
+   No licence, express or implied, is granted to use, copy, reproduce,
+   modify, adapt, translate, merge, publish, distribute, sublicense,
+   sell, or create derivative works from this software or any part of
+   it, whether for commercial or non-commercial purposes.
+
+   Viewing the source for the purpose of evaluation is permitted.
+   Everything else requires prior written permission from the copyright
+   holder.
+
+
+3. NO WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+   BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+
+4. THIRD-PARTY CODE
+
+   The Shopify Skeleton theme files in shopify/ — everything other than
+   the bundle builder files listed in section 1 — are copyright
+   (c) 2018-present Shopify Inc. and are used under the terms set out in
+   shopify/LICENSE.md. Those terms are granted by Shopify, not by the
+   copyright holder of this repository, and nothing above restricts,
+   modifies or revokes them. Shopify's copyright notice and permission
+   notice must be retained in any copy of those files.
