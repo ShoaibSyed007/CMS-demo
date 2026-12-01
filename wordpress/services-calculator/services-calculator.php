@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Services Pricing Calculator
  * Description:       Registers a Services post type with pricing metadata and renders an interactive, accessible pricing calculator through the [services_calculator] shortcode.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Syed Shoaib Akhtar
@@ -19,7 +19,7 @@ namespace Ropstam\ServicesCalculator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 
 define( __NAMESPACE__ . '\PLUGIN_FILE', __FILE__ );
 define( __NAMESPACE__ . '\PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
