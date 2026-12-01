@@ -13,12 +13,43 @@ builder and a standalone WordPress services pricing calculator.
 
 ---
 
+## Demo links
+
+| Platform | Link | Notes |
+|---|---|---|
+| **WordPress** | https://smartoatmeal.s2-tastewp.com/ | The calculator is on the home page. No login needed. |
+| **Shopify** | https://ropstam-cms-demo.myshopify.com/pages/bundle | Development store — **storefront password required**, supplied separately in the submission email. |
+
+The Shopify store is a Shopify development store, which gates the storefront
+behind a password by default. The password is not committed to this repository.
+
+Both demo sites are temporary sandboxes. If a link has lapsed by the time you
+read this, both parts install from source in a few minutes using the
+instructions below.
+
+---
+
+## Requirements
+
+| | Needs | Why |
+|---|---|---|
+| Shopify | Shopify CLI, an Online Store 2.0 compatible store | Push and preview the theme |
+| WordPress | WordPress 6.0+, PHP 7.4+ | The plugin itself |
+| WordPress | **WooCommerce** (optional) | Only for checkout. Without it the calculator still prices and totals; the Buy now button is simply not rendered. |
+
+No build step, no package manager, no JavaScript framework, and no CSS
+framework. Both deliverables are plain Liquid/PHP, vanilla JavaScript and
+hand-written CSS.
+
+---
+
 ## Contents
 
 | Path | What it is |
 |---|---|
 | [`shopify/`](shopify/) | Shopify theme containing the **bundle builder** section |
 | [`wordpress/services-calculator/`](wordpress/services-calculator/) | Standalone **Services Pricing Calculator** WordPress plugin |
+| [`wordpress/demo-data/`](wordpress/demo-data/) | WordPress import file with six example services |
 
 Both deliverables share one design rule: **money is handled only in integer
 cents.** Prices are converted to cents server-side, summed as integers in
@@ -129,8 +160,9 @@ fetch('/cart.js').then(r => r.json()).then(c => console.table(
 
 ## 2. WordPress — Services Pricing Calculator
 
-A dependency-free plugin that registers a Services post type and renders an
-interactive pricing calculator through a shortcode.
+A plugin with no third-party dependencies that registers a Services post type
+and renders an interactive pricing calculator through a shortcode, optionally
+handing off to WooCommerce checkout.
 
 ### Files
 
@@ -140,7 +172,10 @@ interactive pricing calculator through a shortcode.
 | `includes/class-post-type.php` | `services` custom post type |
 | `includes/class-meta-fields.php` | `base_price` / `delivery_time_days` meta, admin meta box |
 | `includes/class-shortcode.php` | Assets, `WP_Query`, add-ons, rendering |
-| `assets/css/calculator.css` | Scoped styles |
+| `includes/class-admin-page.php` | The **Services → How It Works** reference screen |
+| `includes/class-woocommerce.php` | Cart and checkout bridge |
+| `assets/css/calculator.css` | Scoped front-end styles |
+| `assets/css/admin.css` | Styles for the reference screen |
 | `assets/js/calculator.js` | Vanilla JS calculator |
 
 Everything lives under the `Ropstam\ServicesCalculator` namespace, with an
@@ -169,10 +204,52 @@ with their own cent price and delivery-day modifier, kept entirely separate
 from the service base price. Add-ons that shorten delivery never push the
 estimate below one day.
 
+**Layout.** Two columns: service selection on the left, a sticky panel on the
+right holding the add-ons, a quantity control, the running total and the
+checkout button. It collapses to one column below a 600px container.
+
+Width comes from the theme rather than being hard-coded. The `align` attribute
+applies the theme's own alignment class, because block themes commonly
+constrain content to 650px, which is too narrow for two columns:
+
+```
+[services_calculator]                 wide    — the theme's wide width (default)
+[services_calculator align="full"]    full    — spans the window
+[services_calculator align="content"] content — the normal text column
+```
+
 **Assets** are registered on `wp_enqueue_scripts` and enqueued only when
 `has_shortcode()` finds the tag in singular content, with a second idempotent
 enqueue inside the shortcode callback covering widgets, blocks and template
-calls. Registration and enqueueing are both guarded against duplication.
+calls. Registration and enqueueing are both guarded against duplication. The
+admin stylesheet loads only on the reference screen.
+
+**Reference screen.** **Services → How It Works** documents the shortcode, the
+fields, the pricing rules and the filters. Its status panel, add-on table and
+"showing right now" list are generated from live data, so they stay accurate
+when a site filters the add-ons or the query.
+
+### WooCommerce checkout
+
+Optional. With WooCommerce active the panel gains a **Buy now** button that
+adds the configuration to the cart and redirects to checkout, without a reload.
+
+The browser posts **only identifiers** — service ID, add-on IDs, quantity and a
+nonce. The server looks up the service meta and the add-on catalogue and
+**recalculates the price itself**, so a tampered request cannot set its own
+price. A single hidden virtual product, *Service booking*, carries the line;
+its price is replaced per cart item through
+`woocommerce_before_calculate_totals`. The chosen service, add-ons and delivery
+estimate appear on the cart and checkout lines and are persisted onto the order
+item.
+
+Requests go to WooCommerce's own AJAX endpoint (`?wc-ajax=rspc_add_to_cart`),
+which guarantees the cart is loaded — `admin-ajax.php` does not. The bridge
+binds on `plugins_loaded`, because plugins load alphabetically and
+`services-calculator` would otherwise initialise before WooCommerce exists.
+
+Without WooCommerce nothing breaks: no button is rendered, no endpoint is
+exposed, and administrators alone see a short notice explaining why.
 
 ### Filters
 
@@ -185,19 +262,37 @@ calls. Registration and enqueueing are both guarded against duplication.
 
 ### Install and test
 
-Copy `wordpress/services-calculator/` into `wp-content/plugins/`, activate it,
-then place the shortcode on a page:
+1. Copy `wordpress/services-calculator/` into `wp-content/plugins/` — or zip
+   that folder and use **Plugins → Add New → Upload Plugin**. The zip must be
+   rooted at `services-calculator/`, and on Windows build it with a tool that
+   writes forward-slash paths; `Compress-Archive` writes backslashes, which
+   WordPress unpacks into broken filenames.
+2. Activate the plugin.
+3. Optionally import the demo content:
+   **Tools → Import → WordPress**, upload
+   [`wordpress/demo-data/services-demo-data.xml`](wordpress/demo-data/services-demo-data.xml),
+   and tick *Download and import file attachments*. Activate the plugin first,
+   or the importer skips the posts because the post type does not exist yet.
+   It adds six services, including a decimal price, a five-figure price and one
+   with no delivery time, to exercise the edge cases.
+4. Place the shortcode on a page:
 
 ```
 [services_calculator]
-[services_calculator heading="Choose your package"]
+[services_calculator heading="Choose your package" align="full"]
 ```
 
-Create at least three services with a title, excerpt, featured image, base
-price and delivery time. Then check: both meta fields persist, the three most
+5. For checkout, activate WooCommerce and complete its setup wizard far enough
+   to have a currency and a payment method. Deactivating and reactivating this
+   plugin afterwards creates the *Service booking* carrier product; it is also
+   created on demand at the first checkout.
+
+Then check: both meta fields persist and reject bad input, the three most
 recently modified services appear, updating a service moves it to the front,
-the total and delivery estimate react to every selection, the empty state
-renders when no services exist, and the layout stacks below 782px.
+the total and delivery estimate react to every selection, quantity multiplies
+the total, the empty state renders when no services exist, the layout stacks
+on a narrow screen, and — with WooCommerce — Buy now reaches checkout with the
+service, add-ons and delivery shown on the line item.
 
 ---
 
@@ -208,17 +303,31 @@ renders when no services exist, and the layout stacks below 782px.
 | Shopify Theme Check | 28 files, **0 offenses** |
 | Shopify section + cart logic | 23 automated checks pass |
 | Shopify cart round-trip | Verified on a live store — cart `total_price` matched the displayed total exactly |
-| PHP syntax (8.2) | All 4 files lint clean |
+| PHP syntax (8.2) | All 6 files lint clean |
 | WordPress calculator logic | 17 automated checks pass |
+| WordPress rendered markup | 14 automated checks pass |
+| WordPress layout and checkout | 12 automated checks pass |
+| WordPress live install | Verified on the demo site — totals, add-ons, quantity and delivery correct, no console errors |
 | CSS | Parses clean |
 
-The automated suites render the real Liquid and drive the real asset
-JavaScript in a DOM, covering integer-cent totals across several currency
-formats, inventory-driven availability, the cart payload shape, error and
-loading states, repeated clicks, section reloads and the accessibility
-contract.
+The automated suites render the real Liquid and execute the real plugin PHP,
+then drive the resulting markup with the real asset JavaScript in a DOM. They
+cover integer-cent totals across several currency formats, inventory-driven
+availability, the cart payload shape, error and loading states, repeated
+clicks, section reloads, bfcache restores and the accessibility contract.
 
 ### Known limitations
+
+- **No completed WooCommerce order.** The request the browser sends, the
+  validation, and every failure path are covered by tests and verified against
+  the live endpoint. A full purchase — price override, cart display, order meta
+  — has not been run end to end.
+- **Shopify demo stock.** Most products in the bundle collections on the demo
+  store are out of stock, so each group offers a single choice. That is the
+  correct behaviour for the data, not a fault.
+- **Shopify editor settings.** `shopify theme push` overwrites the remote
+  `config/settings_data.json`. The committed copy holds the section
+  configuration; pull before pushing if settings were changed in the editor.
 
 - **Overlapping collections.** If the same product is reachable from two bundle
   groups, the payload carries that variant twice and Shopify's cart merges the
