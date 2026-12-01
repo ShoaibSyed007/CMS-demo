@@ -503,8 +503,9 @@
 
 /*
  * The breakpoint below is a CONTAINER query, so it measures the calculator
- * itself, not the window. Most themes constrain content to 650-800px, so the
- * threshold has to sit below that or the two columns would never appear.
+ * itself, not the window. Block themes commonly set a 650px content width
+ * (Twenty Twenty-Four and friends), so the threshold sits below that or the
+ * two columns would never appear on a default install.
  */
 .rspc-calculator .rspc-calculator__columns {
 	align-items: start;
@@ -802,7 +803,7 @@
 
 /** Responsive ----------------------------------------------------------- */
 
-@container (max-width: 640px) {
+@container (max-width: 600px) {
 	.rspc-calculator .rspc-calculator__columns {
 		grid-template-columns: 1fr;
 	}
@@ -814,7 +815,7 @@
 
 /* Fallback for browsers without container query support. */
 @supports not (container-type: inline-size) {
-	@media screen and (max-width: 640px) {
+	@media screen and (max-width: 600px) {
 		.rspc-calculator .rspc-calculator__columns {
 			grid-template-columns: 1fr;
 		}
