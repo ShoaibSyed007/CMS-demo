@@ -346,7 +346,9 @@ class Shortcode {
 
 		$atts = shortcode_atts(
 			array(
-				'heading' => __( 'Build your package', 'services-calculator' ),
+				'heading'    => __( 'Build your package', 'services-calculator' ),
+				'subheading' => __( 'Choose the service that fits, add any extras you need, and see your total update as you go.', 'services-calculator' ),
+				'eyebrow'    => __( 'Pricing calculator', 'services-calculator' ),
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::TAG
@@ -375,15 +377,28 @@ class Shortcode {
 			data-currency-symbol="<?php echo esc_attr( $currency['symbol'] ); ?>"
 			data-currency-position="<?php echo esc_attr( $currency['position'] ); ?>"
 		>
-			<h2 class="rspc-calculator__heading" id="<?php echo esc_attr( $uid . '-heading' ); ?>">
-				<?php echo esc_html( $atts['heading'] ); ?>
-			</h2>
+			<div class="rspc-calculator__header">
+				<?php if ( '' !== trim( (string) $atts['eyebrow'] ) ) : ?>
+					<p class="rspc-calculator__eyebrow"><?php echo esc_html( $atts['eyebrow'] ); ?></p>
+				<?php endif; ?>
+
+				<h2 class="rspc-calculator__heading" id="<?php echo esc_attr( $uid . '-heading' ); ?>">
+					<?php echo esc_html( $atts['heading'] ); ?>
+				</h2>
+
+				<?php if ( '' !== trim( (string) $atts['subheading'] ) ) : ?>
+					<p class="rspc-calculator__subheading"><?php echo esc_html( $atts['subheading'] ); ?></p>
+				<?php endif; ?>
+			</div>
 
 			<form class="rspc-calculator__form" aria-labelledby="<?php echo esc_attr( $uid . '-heading' ); ?>">
 				<fieldset class="rspc-group">
 					<legend class="rspc-group__legend">
-						<span class="rspc-group__title"><?php esc_html_e( 'Choose a service', 'services-calculator' ); ?></span>
-						<span class="rspc-group__hint"><?php esc_html_e( 'Pick one. Selecting a different service replaces your current choice.', 'services-calculator' ); ?></span>
+						<span class="rspc-group__step" aria-hidden="true">1</span>
+						<span class="rspc-group__heading">
+							<span class="rspc-group__title"><?php esc_html_e( 'Choose a service', 'services-calculator' ); ?></span>
+							<span class="rspc-group__hint"><?php esc_html_e( 'Pick one. Selecting a different service replaces your current choice.', 'services-calculator' ); ?></span>
+						</span>
 					</legend>
 
 					<ul class="rspc-services" role="list">
@@ -400,8 +415,11 @@ class Shortcode {
 				<?php if ( ! empty( $addons ) ) : ?>
 					<fieldset class="rspc-group">
 						<legend class="rspc-group__legend">
-							<span class="rspc-group__title"><?php esc_html_e( 'Add optional extras', 'services-calculator' ); ?></span>
-							<span class="rspc-group__hint"><?php esc_html_e( 'Choose as many as you like. Each is priced on top of the service.', 'services-calculator' ); ?></span>
+							<span class="rspc-group__step" aria-hidden="true">2</span>
+							<span class="rspc-group__heading">
+								<span class="rspc-group__title"><?php esc_html_e( 'Add optional extras', 'services-calculator' ); ?></span>
+								<span class="rspc-group__hint"><?php esc_html_e( 'Choose as many as you like. Each is priced on top of the service.', 'services-calculator' ); ?></span>
+							</span>
 						</legend>
 
 						<ul class="rspc-addons" role="list">
@@ -461,6 +479,8 @@ class Shortcode {
 				<?php endif; ?>
 
 				<div class="rspc-summary">
+					<p class="rspc-summary__title"><?php esc_html_e( 'Your package', 'services-calculator' ); ?></p>
+
 					<dl class="rspc-summary__lines">
 						<div class="rspc-summary__row">
 							<dt><?php esc_html_e( 'Service', 'services-calculator' ); ?></dt>

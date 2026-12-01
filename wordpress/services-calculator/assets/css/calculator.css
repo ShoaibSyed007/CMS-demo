@@ -1,26 +1,39 @@
 /**
- * Services Pricing Calculator
+ * Services Pricing Calculator — front end.
  *
  * Every selector is scoped under .rspc-calculator so the plugin cannot affect
- * theme styles. Custom properties are declared on the root element rather than
- * :root for the same reason.
+ * theme styles, and the palette is declared on that element rather than :root
+ * so it cannot overwrite a theme's own custom properties.
  */
 
 .rspc-calculator {
+	/* Blue ramp */
+	--rspc-blue-50: #eff5ff;
+	--rspc-blue-100: #dbe8fe;
+	--rspc-blue-200: #bfd7fe;
+	--rspc-blue-300: #93bbfd;
+	--rspc-blue-500: #3b76f6;
+	--rspc-blue-600: #2558eb;
+	--rspc-blue-700: #1d44d8;
+	--rspc-blue-900: #1e368a;
+	--rspc-blue-950: #172554;
+
+	--rspc-ink: #0f1b3d;
+	--rspc-muted: #5a6b92;
+	--rspc-line: #d9e2f5;
+	--rspc-surface: #ffffff;
+
+	--rspc-radius: 14px;
+	--rspc-radius-sm: 10px;
 	--rspc-gap: 1.25rem;
-	--rspc-radius: 12px;
-	--rspc-border: #dcdfe4;
-	--rspc-border-strong: #9aa2ad;
-	--rspc-surface: #f7f8fa;
-	--rspc-text: #1d2327;
-	--rspc-muted: #5b636d;
-	--rspc-accent: #2063d6;
-	--rspc-accent-contrast: #ffffff;
+	--rspc-shadow-sm: 0 1px 2px rgba(23, 37, 84, 0.06);
+	--rspc-shadow-md: 0 6px 16px -6px rgba(23, 37, 84, 0.18);
+	--rspc-focus: 0 0 0 3px var(--rspc-blue-200);
 
 	box-sizing: border-box;
-	color: var(--rspc-text);
+	color: var(--rspc-ink);
 	container-type: inline-size;
-	margin-block: 2rem;
+	margin-block: 3rem;
 	max-width: 100%;
 }
 
@@ -30,10 +43,43 @@
 	box-sizing: inherit;
 }
 
-.rspc-calculator__heading {
-	font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
-	line-height: 1.2;
-	margin: 0 0 1.25rem;
+/** Header ---------------------------------------------------------------- */
+
+.rspc-calculator__header {
+	margin-bottom: 1.75rem;
+	max-width: 62ch;
+}
+
+.rspc-calculator .rspc-calculator__eyebrow {
+	align-items: center;
+	background-color: var(--rspc-blue-50);
+	border: 1px solid var(--rspc-blue-100);
+	border-radius: 999px;
+	color: var(--rspc-blue-700);
+	display: inline-flex;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	line-height: 1;
+	margin: 0 0 0.85rem;
+	padding: 0.45rem 0.8rem;
+	text-transform: uppercase;
+}
+
+.rspc-calculator .rspc-calculator__heading {
+	color: var(--rspc-blue-950);
+	font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.12;
+	margin: 0;
+}
+
+.rspc-calculator .rspc-calculator__subheading {
+	color: var(--rspc-muted);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	margin: 0.75rem 0 0;
 }
 
 .rspc-calculator__form {
@@ -43,55 +89,83 @@
 	margin: 0;
 }
 
-/* Groups */
+/** Groups ---------------------------------------------------------------- */
 
 .rspc-calculator .rspc-group {
-	border: 1px solid var(--rspc-border);
+	background-color: var(--rspc-surface);
+	border: 1px solid var(--rspc-line);
 	border-radius: var(--rspc-radius);
+	box-shadow: var(--rspc-shadow-sm);
 	margin: 0;
 	min-width: 0;
-	padding: 1.25rem;
+	padding: 1.4rem 1.35rem 1.35rem;
 }
 
 .rspc-calculator .rspc-group__legend {
-	display: block;
-	padding-inline: 0.35rem;
+	align-items: center;
+	display: flex;
+	gap: 0.75rem;
+	padding: 0;
+	width: 100%;
+}
+
+/* Numbered token that anchors each step. */
+.rspc-calculator .rspc-group__step {
+	align-items: center;
+	background: linear-gradient(140deg, var(--rspc-blue-500), var(--rspc-blue-700));
+	border-radius: 50%;
+	box-shadow: 0 2px 6px -1px rgba(37, 88, 235, 0.45);
+	color: #fff;
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	height: 2rem;
+	justify-content: center;
+	width: 2rem;
+}
+
+.rspc-calculator .rspc-group__heading {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
 }
 
 .rspc-calculator .rspc-group__title {
-	display: block;
-	font-size: 1.05rem;
+	color: var(--rspc-ink);
+	font-size: 1.0625rem;
 	font-weight: 700;
 	line-height: 1.3;
 }
 
 .rspc-calculator .rspc-group__hint {
 	color: var(--rspc-muted);
-	display: block;
 	font-size: 0.875rem;
 	line-height: 1.45;
-	margin-top: 0.15rem;
 }
 
-/* Service cards */
+/** Service cards --------------------------------------------------------- */
 
 .rspc-calculator .rspc-services {
 	display: grid;
-	gap: 0.875rem;
+	gap: 0.9rem;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	list-style: none;
-	margin: 1rem 0 0;
+	margin: 1.25rem 0 0;
 	padding: 0;
 }
 
 .rspc-calculator .rspc-service {
-	border: 1px solid var(--rspc-border);
-	border-radius: var(--rspc-radius);
+	background-color: var(--rspc-surface);
+	border: 1.5px solid var(--rspc-line);
+	border-radius: var(--rspc-radius-sm);
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 	position: relative;
-	transition: border-color 150ms ease, box-shadow 150ms ease;
+	transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 /*
@@ -99,43 +173,57 @@
  * navigation inside the fieldset; the label supplies the visible target.
  */
 .rspc-calculator .rspc-service__input {
-	inset-block-start: 0.85rem;
-	inset-inline-start: 0.85rem;
+	accent-color: var(--rspc-blue-600);
+	block-size: 1.125rem;
+	/* White halo keeps the control legible when it sits over a photo. */
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px var(--rspc-surface);
+	inline-size: 1.125rem;
+	inset-block-start: 1.1rem;
+	inset-inline-start: 1.1rem;
 	margin: 0;
 	position: absolute;
+	z-index: 1;
+}
+
+.rspc-calculator .rspc-service:has(.rspc-service__input:checked) .rspc-service__input,
+.rspc-calculator .rspc-service:hover .rspc-service__input {
+	box-shadow: 0 0 0 4px var(--rspc-blue-50);
 }
 
 .rspc-calculator .rspc-service__label {
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
-	padding: 0.85rem 0.85rem 0.6rem 2.35rem;
-}
-
-.rspc-calculator .rspc-service:has(.rspc-service__input:checked) {
-	background-color: var(--rspc-surface);
-	border-color: var(--rspc-accent);
-	box-shadow: inset 0 0 0 1px var(--rspc-accent);
-}
-
-.rspc-calculator .rspc-service:has(.rspc-service__input:focus-visible) {
-	outline: 2px solid var(--rspc-accent);
-	outline-offset: 2px;
+	gap: 0.8rem;
+	padding: 0.9rem 0.9rem 0.7rem;
 }
 
 .rspc-calculator .rspc-service:hover {
-	border-color: var(--rspc-border-strong);
+	background-color: var(--rspc-blue-50);
+	border-color: var(--rspc-blue-300);
+}
+
+.rspc-calculator .rspc-service:has(.rspc-service__input:checked) {
+	background-color: var(--rspc-blue-50);
+	border-color: var(--rspc-blue-600);
+	box-shadow: var(--rspc-shadow-md);
+}
+
+.rspc-calculator .rspc-service:has(.rspc-service__input:focus-visible) {
+	border-color: var(--rspc-blue-600);
+	box-shadow: var(--rspc-focus);
 }
 
 .rspc-calculator .rspc-service__media {
 	display: block;
 	overflow: hidden;
-	border-radius: calc(var(--rspc-radius) - 5px);
+	border-radius: 8px;
 }
 
 .rspc-calculator .rspc-service__image {
 	aspect-ratio: 16 / 10;
+	background-color: var(--rspc-blue-50);
 	display: block;
 	height: auto;
 	object-fit: cover;
@@ -145,12 +233,18 @@
 .rspc-calculator .rspc-service__body {
 	display: flex;
 	flex-direction: column;
-	gap: 0.3rem;
+	gap: 0.35rem;
+	padding-left: 1.7rem;
+}
+
+/* Cards without an image still clear the radio sitting in the corner. */
+.rspc-calculator .rspc-service__media + .rspc-service__body {
+	padding-left: 0;
 }
 
 .rspc-calculator .rspc-service__title {
 	font-size: 1rem;
-	font-weight: 600;
+	font-weight: 700;
 	line-height: 1.35;
 	overflow-wrap: anywhere;
 }
@@ -159,63 +253,79 @@
 	align-items: baseline;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
+	gap: 0.3rem 0.75rem;
 }
 
 .rspc-calculator .rspc-service__price {
-	font-size: 1.1rem;
+	color: var(--rspc-blue-700);
+	font-size: 1.2rem;
 	font-variant-numeric: tabular-nums;
 	font-weight: 700;
+	letter-spacing: -0.01em;
 }
 
 .rspc-calculator .rspc-service__delivery {
-	color: var(--rspc-muted);
-	font-size: 0.85rem;
+	background-color: var(--rspc-blue-50);
+	border-radius: 999px;
+	color: var(--rspc-blue-900);
+	font-size: 0.75rem;
+	font-weight: 600;
+	padding: 0.2rem 0.55rem;
+	white-space: nowrap;
 }
 
 .rspc-calculator .rspc-service__description {
 	color: var(--rspc-muted);
 	font-size: 0.875rem;
-	line-height: 1.5;
+	line-height: 1.55;
 	margin: 0;
-	padding: 0 0.85rem 0.95rem 2.35rem;
+	padding: 0 0.9rem 0.9rem;
 }
 
-/* Add-ons */
+/** Add-ons --------------------------------------------------------------- */
 
 .rspc-calculator .rspc-addons {
 	display: grid;
-	gap: 0.65rem;
+	gap: 0.7rem;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	list-style: none;
-	margin: 1rem 0 0;
+	margin: 1.25rem 0 0;
 	padding: 0;
 }
 
 .rspc-calculator .rspc-addon {
-	border: 1px solid var(--rspc-border);
-	border-radius: var(--rspc-radius);
+	background-color: var(--rspc-surface);
+	border: 1.5px solid var(--rspc-line);
+	border-radius: var(--rspc-radius-sm);
 	min-width: 0;
-	padding: 0.75rem 0.85rem 0.8rem 2.35rem;
+	padding: 0.85rem 0.95rem 0.9rem 2.6rem;
 	position: relative;
-	transition: border-color 150ms ease, background-color 150ms ease;
+	transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .rspc-calculator .rspc-addon__input {
+	accent-color: var(--rspc-blue-600);
+	block-size: 1.125rem;
+	inline-size: 1.125rem;
 	inset-block-start: 0.95rem;
-	inset-inline-start: 0.85rem;
+	inset-inline-start: 0.95rem;
 	margin: 0;
 	position: absolute;
 }
 
+.rspc-calculator .rspc-addon:hover {
+	background-color: var(--rspc-blue-50);
+	border-color: var(--rspc-blue-300);
+}
+
 .rspc-calculator .rspc-addon:has(.rspc-addon__input:checked) {
-	background-color: var(--rspc-surface);
-	border-color: var(--rspc-accent);
+	background-color: var(--rspc-blue-50);
+	border-color: var(--rspc-blue-600);
 }
 
 .rspc-calculator .rspc-addon:has(.rspc-addon__input:focus-visible) {
-	outline: 2px solid var(--rspc-accent);
-	outline-offset: 2px;
+	border-color: var(--rspc-blue-600);
+	box-shadow: var(--rspc-focus);
 }
 
 .rspc-calculator .rspc-addon__label {
@@ -223,7 +333,7 @@
 	cursor: pointer;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.4rem 0.6rem;
+	gap: 0.3rem 0.7rem;
 	justify-content: space-between;
 }
 
@@ -233,36 +343,50 @@
 }
 
 .rspc-calculator .rspc-addon__price {
+	color: var(--rspc-blue-700);
 	font-variant-numeric: tabular-nums;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
 .rspc-calculator .rspc-addon__description {
 	color: var(--rspc-muted);
 	font-size: 0.85rem;
-	line-height: 1.45;
+	line-height: 1.5;
 	margin: 0.3rem 0 0;
 }
 
 .rspc-calculator .rspc-addon__delivery {
-	display: block;
-	font-style: italic;
-	margin-top: 0.15rem;
+	color: var(--rspc-blue-700);
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 600;
+	margin-top: 0.3rem;
 }
 
-/* Summary */
+/** Summary --------------------------------------------------------------- */
 
 .rspc-calculator .rspc-summary {
-	background-color: var(--rspc-surface);
-	border: 1px solid var(--rspc-border);
+	background: linear-gradient(135deg, var(--rspc-blue-900), var(--rspc-blue-700) 55%, var(--rspc-blue-600));
 	border-radius: var(--rspc-radius);
-	padding: 1.25rem;
+	box-shadow: var(--rspc-shadow-md);
+	color: #fff;
+	padding: 1.5rem;
+}
+
+.rspc-calculator .rspc-summary__title {
+	color: var(--rspc-blue-200);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	margin: 0 0 0.9rem;
+	text-transform: uppercase;
 }
 
 .rspc-calculator .rspc-summary__lines {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: 0.55rem;
 	margin: 0;
 }
 
@@ -273,76 +397,94 @@
 }
 
 .rspc-calculator .rspc-summary__row dt {
-	color: var(--rspc-muted);
+	color: var(--rspc-blue-200);
 	margin: 0;
 }
 
 .rspc-calculator .rspc-summary__row dd {
 	font-variant-numeric: tabular-nums;
+	font-weight: 600;
 	margin: 0;
 	text-align: right;
 }
 
 .rspc-calculator .rspc-summary__total {
 	align-items: baseline;
-	border-top: 1px solid var(--rspc-border);
+	border-top: 1px solid rgba(255, 255, 255, 0.22);
 	display: flex;
-	gap: 1rem;
+	flex-wrap: wrap;
+	gap: 0.6rem 1rem;
 	justify-content: space-between;
-	margin: 0.9rem 0 0;
-	padding-top: 0.9rem;
+	margin: 1rem 0 0;
+	padding-top: 1rem;
 }
 
 .rspc-calculator .rspc-summary__total-label {
-	font-size: 1.05rem;
+	font-size: 0.75rem;
 	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 .rspc-calculator .rspc-summary__total-value {
-	font-size: 1.6rem;
+	font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.3rem);
 	font-variant-numeric: tabular-nums;
 	font-weight: 700;
-	line-height: 1.1;
+	letter-spacing: -0.015em;
+	line-height: 1.05;
 }
 
 .rspc-calculator .rspc-summary__status {
-	color: var(--rspc-muted);
+	color: var(--rspc-blue-100);
 	font-size: 0.875rem;
-	line-height: 1.45;
-	margin: 0.6rem 0 0;
-	min-height: 1.45em;
+	line-height: 1.5;
+	margin: 0.7rem 0 0;
+	min-height: 1.3em;
 }
 
-/* Empty state */
+/** Empty state ----------------------------------------------------------- */
 
 .rspc-calculator .rspc-empty {
-	background-color: var(--rspc-surface);
-	border: 1px dashed var(--rspc-border-strong);
+	background-color: var(--rspc-blue-50);
+	border: 1px dashed var(--rspc-blue-300);
 	border-radius: var(--rspc-radius);
 	color: var(--rspc-muted);
-	line-height: 1.5;
+	font-size: 1.0625rem;
+	line-height: 1.6;
 	margin: 0;
-	padding: 1.5rem;
+	padding: 2.5rem 1.5rem;
 	text-align: center;
 }
 
-/* Responsive: container queries with a viewport fallback */
+/** Responsive ------------------------------------------------------------ */
 
-@container (max-width: 780px) {
-	.rspc-calculator .rspc-services,
+@container (max-width: 820px) {
+	.rspc-calculator .rspc-services {
+		grid-template-columns: 1fr;
+	}
+
 	.rspc-calculator .rspc-addons {
 		grid-template-columns: 1fr;
 	}
 }
 
+/* Viewport fallback for browsers without container query support. */
 @media screen and (max-width: 782px) {
+	.rspc-calculator {
+		margin-block: 2.25rem;
+	}
+
 	.rspc-calculator .rspc-services,
 	.rspc-calculator .rspc-addons {
 		grid-template-columns: 1fr;
 	}
 
-	.rspc-calculator .rspc-summary__total-value {
-		font-size: 1.4rem;
+	.rspc-calculator .rspc-group {
+		padding: 1.25rem 1.1rem 1.1rem;
+	}
+
+	.rspc-calculator .rspc-summary {
+		padding: 1.25rem;
 	}
 }
 
