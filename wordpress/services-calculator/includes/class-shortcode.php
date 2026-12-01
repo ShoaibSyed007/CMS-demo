@@ -161,6 +161,10 @@ class Shortcode {
 					'noSelection'  => __( 'No service selected yet.', 'services-calculator' ),
 					/* translators: 1: service name, 2: formatted total, 3: delivery estimate. */
 					'announcement' => __( '%1$s selected. Total %2$s. Estimated delivery %3$s.', 'services-calculator' ),
+					'buying'       => __( 'Adding to your cart…', 'services-calculator' ),
+					'redirecting'  => __( 'Taking you to checkout…', 'services-calculator' ),
+					'errorSelect'  => __( 'Choose a service before continuing to checkout.', 'services-calculator' ),
+					'errorGeneric' => __( 'We could not start your checkout. Please try again.', 'services-calculator' ),
 				),
 			)
 		);
@@ -367,15 +371,22 @@ class Shortcode {
 			return (string) ob_get_clean();
 		}
 
-		$uid      = 'rspc-' . absint( $this->instance );
-		$addons   = self::get_addons();
-		$currency = self::currency_settings();
+		$uid        = 'rspc-' . absint( $this->instance );
+		$addons     = self::get_addons();
+		$currency   = self::currency_settings();
+		$woo_active = WooCommerce::is_active();
+		$endpoint   = $woo_active ? WooCommerce::endpoint_url() : '';
+		$cart_nonce = $woo_active ? wp_create_nonce( WooCommerce::NONCE_ACTION ) : '';
 		?>
 		<div
 			class="rspc-calculator"
 			data-rspc-calculator
 			data-currency-symbol="<?php echo esc_attr( $currency['symbol'] ); ?>"
 			data-currency-position="<?php echo esc_attr( $currency['position'] ); ?>"
+			<?php if ( $woo_active && '' !== $endpoint ) : ?>
+				data-cart-endpoint="<?php echo esc_url( $endpoint ); ?>"
+				data-cart-nonce="<?php echo esc_attr( $cart_nonce ); ?>"
+			<?php endif; ?>
 		>
 			<div class="rspc-calculator__header">
 				<?php if ( '' !== trim( (string) $atts['eyebrow'] ) ) : ?>
@@ -392,6 +403,8 @@ class Shortcode {
 			</div>
 
 			<form class="rspc-calculator__form" aria-labelledby="<?php echo esc_attr( $uid . '-heading' ); ?>">
+				<div class="rspc-calculator__columns">
+				<div class="rspc-calculator__main">
 				<fieldset class="rspc-group">
 					<legend class="rspc-group__legend">
 						<span class="rspc-group__step" aria-hidden="true">1</span>
@@ -411,9 +424,13 @@ class Shortcode {
 						?>
 					</ul>
 				</fieldset>
+				</div><!-- .rspc-calculator__main -->
+
+				<aside class="rspc-calculator__aside">
+				<div class="rspc-panel">
 
 				<?php if ( ! empty( $addons ) ) : ?>
-					<fieldset class="rspc-group">
+					<fieldset class="rspc-group rspc-group--panel">
 						<legend class="rspc-group__legend">
 							<span class="rspc-group__step" aria-hidden="true">2</span>
 							<span class="rspc-group__heading">
@@ -478,6 +495,40 @@ class Shortcode {
 					</fieldset>
 				<?php endif; ?>
 
+				<div class="rspc-quantity">
+					<label class="rspc-quantity__label" for="<?php echo esc_attr( $uid . '-qty' ); ?>">
+						<?php esc_html_e( 'Quantity', 'services-calculator' ); ?>
+					</label>
+
+					<div class="rspc-quantity__control">
+						<button
+							class="rspc-quantity__button"
+							type="button"
+							data-rspc-qty-step="-1"
+							aria-label="<?php esc_attr_e( 'Decrease quantity', 'services-calculator' ); ?>"
+						>&minus;</button>
+
+						<input
+							class="rspc-quantity__input"
+							type="number"
+							id="<?php echo esc_attr( $uid . '-qty' ); ?>"
+							data-rspc-qty
+							value="1"
+							min="1"
+							max="<?php echo esc_attr( (string) WooCommerce::MAX_QUANTITY ); ?>"
+							step="1"
+							inputmode="numeric"
+						>
+
+						<button
+							class="rspc-quantity__button"
+							type="button"
+							data-rspc-qty-step="1"
+							aria-label="<?php esc_attr_e( 'Increase quantity', 'services-calculator' ); ?>"
+						>+</button>
+					</div>
+				</div>
+
 				<div class="rspc-summary">
 					<p class="rspc-summary__title"><?php esc_html_e( 'Your package', 'services-calculator' ); ?></p>
 
@@ -502,7 +553,30 @@ class Shortcode {
 					</p>
 
 					<p class="rspc-summary__status" role="status" aria-live="polite" data-rspc-status></p>
+
+					<?php if ( $woo_active && '' !== $endpoint ) : ?>
+						<button
+							class="rspc-buy"
+							type="button"
+							data-rspc-buy
+							disabled
+						>
+							<span data-rspc-buy-text><?php esc_html_e( 'Buy now', 'services-calculator' ); ?></span>
+						</button>
+
+						<p class="rspc-buy__note"><?php esc_html_e( 'You will be taken to secure checkout.', 'services-calculator' ); ?></p>
+					<?php elseif ( current_user_can( 'manage_options' ) ) : ?>
+						<p class="rspc-buy__note rspc-buy__note--admin">
+							<?php esc_html_e( 'Activate WooCommerce to let customers check out from this calculator. Only administrators see this notice.', 'services-calculator' ); ?>
+						</p>
+					<?php endif; ?>
+
+					<p class="rspc-error" role="alert" data-rspc-error hidden></p>
 				</div>
+
+				</div><!-- .rspc-panel -->
+				</aside>
+				</div><!-- .rspc-calculator__columns -->
 			</form>
 		</div>
 		<?php

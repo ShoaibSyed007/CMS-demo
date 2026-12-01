@@ -19,7 +19,12 @@
 		addonsTotal: '[data-rspc-addons-total]',
 		serviceName: '[data-rspc-service-name]',
 		delivery: '[data-rspc-delivery]',
-		status: '[data-rspc-status]'
+		status: '[data-rspc-status]',
+		error: '[data-rspc-error]',
+		quantity: '[data-rspc-qty]',
+		quantityStep: '[data-rspc-qty-step]',
+		buy: '[data-rspc-buy]',
+		buyText: '[data-rspc-buy-text]'
 	};
 
 	var DEFAULTS = {
@@ -34,9 +39,16 @@
 			daysPlural: '%s days',
 			daySingular: '1 day',
 			noSelection: 'No service selected yet.',
-			announcement: '%1$s selected. Total %2$s. Estimated delivery %3$s.'
+			announcement: '%1$s selected. Total %2$s. Estimated delivery %3$s.',
+			buying: 'Adding to your cart…',
+			redirecting: 'Taking you to checkout…',
+			errorSelect: 'Choose a service before continuing to checkout.',
+			errorGeneric: 'We could not start your checkout. Please try again.'
 		}
 	};
+
+	var MIN_QUANTITY = 1;
+	var MAX_QUANTITY = 20;
 
 	/**
 	 * Merges the localized settings over the built-in defaults.
@@ -185,8 +197,73 @@
 			addonsTotal: root.querySelector( SELECTORS.addonsTotal ),
 			serviceName: root.querySelector( SELECTORS.serviceName ),
 			delivery: root.querySelector( SELECTORS.delivery ),
-			status: root.querySelector( SELECTORS.status )
+			status: root.querySelector( SELECTORS.status ),
+			error: root.querySelector( SELECTORS.error ),
+			quantity: root.querySelector( SELECTORS.quantity ),
+			buy: root.querySelector( SELECTORS.buy ),
+			buyText: root.querySelector( SELECTORS.buyText )
 		};
+
+		var pending = false;
+		var defaultBuyLabel = nodes.buyText ? nodes.buyText.textContent : '';
+
+		/**
+		 * Reads the quantity field, clamped to the allowed range.
+		 *
+		 * @returns {number} A whole quantity of at least one.
+		 */
+		function readQuantity() {
+			if ( ! nodes.quantity ) {
+				return 1;
+			}
+
+			var value = parseInt( nodes.quantity.value, 10 );
+
+			if ( isNaN( value ) || value < MIN_QUANTITY ) {
+				value = MIN_QUANTITY;
+			}
+
+			var max = parseInt( nodes.quantity.getAttribute( 'max' ), 10 );
+
+			if ( isNaN( max ) ) {
+				max = MAX_QUANTITY;
+			}
+
+			if ( value > max ) {
+				value = max;
+			}
+
+			return value;
+		}
+
+		/**
+		 * Shows a message in the error region.
+		 *
+		 * @param {string} message Text to show.
+		 * @returns {void}
+		 */
+		function showError( message ) {
+			if ( ! nodes.error ) {
+				return;
+			}
+
+			nodes.error.textContent = message;
+			nodes.error.hidden = false;
+		}
+
+		/**
+		 * Clears the error region.
+		 *
+		 * @returns {void}
+		 */
+		function clearError() {
+			if ( ! nodes.error ) {
+				return;
+			}
+
+			nodes.error.textContent = '';
+			nodes.error.hidden = true;
+		}
 
 		/**
 		 * Recalculates every derived value from the current selection.
@@ -210,10 +287,17 @@
 			}
 
 			// Integer arithmetic throughout; formatting divides, nothing else.
-			var totalCents = serviceCents + addonCents;
+			var quantity = readQuantity();
+			var unitCents = serviceCents + addonCents;
 
-			if ( totalCents < 0 ) {
-				totalCents = 0;
+			if ( unitCents < 0 ) {
+				unitCents = 0;
+			}
+
+			var totalCents = unitCents * quantity;
+
+			if ( nodes.quantity && String( quantity ) !== nodes.quantity.value ) {
+				nodes.quantity.value = String( quantity );
 			}
 
 			if ( nodes.total ) {
@@ -221,7 +305,15 @@
 			}
 
 			if ( nodes.addonsTotal ) {
-				nodes.addonsTotal.textContent = formatPrice( addonCents, currency );
+				nodes.addonsTotal.textContent = formatPrice( addonCents * quantity, currency );
+			}
+
+			/*
+			 * Checkout needs a service; the button stays disabled until one is
+			 * chosen, and stays disabled while a request is in flight.
+			 */
+			if ( nodes.buy && ! pending ) {
+				nodes.buy.disabled = ! service;
 			}
 
 			var serviceLabel = service
@@ -275,12 +367,173 @@
 				return;
 			}
 
-			if ( target.matches( SELECTORS.service ) || target.matches( SELECTORS.addon ) ) {
+			if (
+				target.matches( SELECTORS.service ) ||
+				target.matches( SELECTORS.addon ) ||
+				target.matches( SELECTORS.quantity )
+			) {
+				clearError();
 				update( true );
 			}
 		} );
 
-		instances.push( update );
+		// Typing in the quantity field should update the total as it is typed.
+		if ( nodes.quantity ) {
+			nodes.quantity.addEventListener( 'input', function () {
+				update( false );
+			} );
+		}
+
+		/*
+		 * A second delegated listener covers the quantity steppers and the
+		 * checkout button, so neither needs a listener of its own.
+		 */
+		root.addEventListener( 'click', function ( event ) {
+			var target = event.target;
+
+			if ( ! target || ! target.closest ) {
+				return;
+			}
+
+			var step = target.closest( SELECTORS.quantityStep );
+
+			if ( step ) {
+				event.preventDefault();
+
+				var delta = parseInt( step.getAttribute( 'data-rspc-qty-step' ), 10 );
+
+				if ( ! isNaN( delta ) && nodes.quantity ) {
+					nodes.quantity.value = String( readQuantity() + delta );
+					clearError();
+					update( true );
+				}
+
+				return;
+			}
+
+			if ( target.closest( SELECTORS.buy ) ) {
+				event.preventDefault();
+				checkout();
+			}
+		} );
+
+		/**
+		 * Sends the configuration to WooCommerce and follows the checkout URL.
+		 *
+		 * Only identifiers are sent. The server recalculates the price from the
+		 * service meta and the add-on definitions, so nothing here is trusted.
+		 *
+		 * @returns {void}
+		 */
+		function checkout() {
+			// Repeated clicks while a request is open are ignored, not queued.
+			if ( pending ) {
+				return;
+			}
+
+			var endpoint = root.getAttribute( 'data-cart-endpoint' );
+			var nonce = root.getAttribute( 'data-cart-nonce' );
+
+			if ( ! endpoint || ! nonce ) {
+				return;
+			}
+
+			var service = root.querySelector( SELECTORS.service + ':checked' );
+
+			if ( ! service ) {
+				showError( i18n.errorSelect );
+
+				return;
+			}
+
+			var body = new FormData();
+			body.append( 'nonce', nonce );
+			body.append( 'service_id', service.value );
+			body.append( 'quantity', String( readQuantity() ) );
+
+			var chosen = root.querySelectorAll( SELECTORS.addon + ':checked' );
+
+			for ( var i = 0; i < chosen.length; i++ ) {
+				body.append( 'addons[]', chosen[ i ].value );
+			}
+
+			setPending( true );
+			clearError();
+
+			if ( nodes.status ) {
+				nodes.status.textContent = i18n.buying;
+			}
+
+			fetch( endpoint, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: body
+			} )
+				.then( function ( response ) {
+					return response.json().then( function ( payload ) {
+						return { ok: response.ok, payload: payload };
+					} );
+				} )
+				.then( function ( result ) {
+					var payload = result.payload || {};
+
+					if ( ! result.ok || ! payload.success || ! payload.data || ! payload.data.redirect ) {
+						var message =
+							( payload.data && payload.data.message ) || i18n.errorGeneric;
+
+						throw new Error( message );
+					}
+
+					if ( nodes.status ) {
+						nodes.status.textContent = i18n.redirecting;
+					}
+
+					window.location.href = payload.data.redirect;
+				} )
+				.catch( function ( error ) {
+					setPending( false );
+
+					if ( nodes.status ) {
+						nodes.status.textContent = '';
+					}
+
+					showError( ( error && error.message ) || i18n.errorGeneric );
+					update( false );
+				} );
+		}
+
+		/**
+		 * Reflects the in-flight state on the checkout button.
+		 *
+		 * @param {boolean} busy Whether a request is open.
+		 * @returns {void}
+		 */
+		function setPending( busy ) {
+			pending = busy;
+
+			if ( nodes.buy ) {
+				nodes.buy.disabled = busy;
+				nodes.buy.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
+			}
+
+			if ( nodes.buyText ) {
+				nodes.buyText.textContent = busy ? i18n.buying : defaultBuyLabel;
+			}
+		}
+
+		/*
+		 * After a successful checkout the page is navigating away, so the
+		 * pending flag is deliberately left set to block a double submit. A
+		 * bfcache restore brings that frozen state back, so the resync used on
+		 * pageshow clears it rather than leaving the button stuck disabled.
+		 */
+		function resync() {
+			setPending( false );
+			clearError();
+			update( false );
+		}
+
+		instances.push( resync );
 
 		// Reflect any state the browser may have restored on this element.
 		update( false );

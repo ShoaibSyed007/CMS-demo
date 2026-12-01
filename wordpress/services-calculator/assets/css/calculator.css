@@ -494,3 +494,352 @@
 		transition: none;
 	}
 }
+
+/** ========================================================================
+ *  Two column layout
+ *  Left: service selection. Right: a sticky panel holding the extras,
+ *  quantity, running total and the checkout button.
+ *  ===================================================================== */
+
+.rspc-calculator .rspc-calculator__columns {
+	align-items: start;
+	display: grid;
+	gap: var(--rspc-gap);
+	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.rspc-calculator .rspc-calculator__main {
+	min-width: 0;
+}
+
+.rspc-calculator .rspc-calculator__aside {
+	min-width: 0;
+	position: sticky;
+	top: 1.5rem;
+}
+
+/* In the narrower left column the cards read better laid out horizontally. */
+.rspc-calculator .rspc-calculator__main .rspc-services {
+	grid-template-columns: 1fr;
+}
+
+.rspc-calculator .rspc-calculator__main .rspc-service__label {
+	align-items: center;
+	flex-direction: row;
+	gap: 0.95rem;
+	padding-left: 2.6rem;
+}
+
+.rspc-calculator .rspc-calculator__main .rspc-service__media {
+	flex: 0 0 auto;
+	width: 96px;
+}
+
+.rspc-calculator .rspc-calculator__main .rspc-service__image {
+	aspect-ratio: 1;
+}
+
+.rspc-calculator .rspc-calculator__main .rspc-service__body {
+	padding-left: 0;
+}
+
+.rspc-calculator .rspc-calculator__main .rspc-service__description {
+	padding-left: 2.6rem;
+}
+
+/** The panel ------------------------------------------------------------ */
+
+.rspc-calculator .rspc-panel {
+	background: linear-gradient(160deg, var(--rspc-blue-900), var(--rspc-blue-700) 58%, var(--rspc-blue-600));
+	border-radius: var(--rspc-radius);
+	box-shadow: var(--rspc-shadow-md);
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	gap: 1.1rem;
+	padding: 1.4rem;
+}
+
+/* Inside the panel the group chrome is dropped; the panel is the card. */
+.rspc-calculator .rspc-group--panel {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-group__legend {
+	gap: 0;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-group__step {
+	display: none;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-group__title {
+	color: #fff;
+	font-size: 0.8125rem;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-group__hint {
+	color: var(--rspc-blue-200);
+	font-size: 0.8125rem;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addons {
+	gap: 0.5rem;
+	grid-template-columns: 1fr;
+	margin-top: 0.85rem;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon {
+	background-color: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.22);
+	padding: 0.7rem 0.8rem 0.75rem 2.4rem;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon:hover {
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.4);
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon:has(.rspc-addon__input:checked) {
+	background-color: rgba(255, 255, 255, 0.18);
+	border-color: #fff;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon:has(.rspc-addon__input:focus-visible) {
+	border-color: #fff;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon__input {
+	accent-color: #fff;
+	inset-block-start: 0.85rem;
+	inset-inline-start: 0.8rem;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon__name {
+	font-size: 0.9375rem;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon__price {
+	color: #fff;
+}
+
+.rspc-calculator .rspc-group--panel .rspc-addon__description,
+.rspc-calculator .rspc-group--panel .rspc-addon__delivery {
+	color: var(--rspc-blue-200);
+}
+
+/** Quantity ------------------------------------------------------------- */
+
+.rspc-calculator .rspc-quantity {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+}
+
+.rspc-calculator .rspc-quantity__label {
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.rspc-calculator .rspc-quantity__control {
+	align-items: stretch;
+	background-color: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 10px;
+	display: flex;
+	overflow: hidden;
+}
+
+.rspc-calculator .rspc-quantity__button {
+	background: none;
+	border: 0;
+	color: #fff;
+	cursor: pointer;
+	font: inherit;
+	font-size: 1.25rem;
+	line-height: 1;
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	transition: background-color 140ms ease;
+}
+
+.rspc-calculator .rspc-quantity__button:hover {
+	background-color: rgba(255, 255, 255, 0.16);
+}
+
+.rspc-calculator .rspc-quantity__button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
+}
+
+.rspc-calculator .rspc-quantity__input {
+	-moz-appearance: textfield;
+	appearance: textfield;
+	background: none;
+	border: 0;
+	color: #fff;
+	flex: 1 1 auto;
+	font: inherit;
+	font-size: 1rem;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	min-width: 0;
+	text-align: center;
+}
+
+.rspc-calculator .rspc-quantity__input::-webkit-outer-spin-button,
+.rspc-calculator .rspc-quantity__input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.rspc-calculator .rspc-quantity__input:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
+}
+
+/** Summary inside the panel --------------------------------------------- */
+
+.rspc-calculator .rspc-panel .rspc-summary {
+	background: none;
+	border-top: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 0;
+	box-shadow: none;
+	padding: 1.1rem 0 0;
+}
+
+.rspc-calculator .rspc-panel .rspc-summary__title {
+	margin-bottom: 0.7rem;
+}
+
+/** Checkout button ------------------------------------------------------ */
+
+.rspc-calculator .rspc-buy {
+	background: linear-gradient(135deg, #22c55e, #16a34a);
+	border: 0;
+	border-radius: 999px;
+	color: #052e16;
+	cursor: pointer;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	margin-top: 1rem;
+	min-height: 3.25rem;
+	padding: 0.85rem 1.5rem;
+	transition: filter 140ms ease, transform 140ms ease;
+	width: 100%;
+}
+
+.rspc-calculator .rspc-buy:hover:not(:disabled) {
+	filter: brightness(1.06);
+	transform: translateY(-1px);
+}
+
+.rspc-calculator .rspc-buy:active:not(:disabled) {
+	transform: translateY(0);
+}
+
+.rspc-calculator .rspc-buy:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+
+.rspc-calculator .rspc-buy:disabled {
+	background: rgba(255, 255, 255, 0.16);
+	color: rgba(255, 255, 255, 0.6);
+	cursor: not-allowed;
+}
+
+.rspc-calculator .rspc-buy[aria-busy="true"] {
+	cursor: progress;
+}
+
+.rspc-calculator .rspc-buy__note {
+	color: var(--rspc-blue-200);
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	margin: 0.6rem 0 0;
+	text-align: center;
+}
+
+.rspc-calculator .rspc-buy__note--admin {
+	background-color: rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	margin-top: 1rem;
+	padding: 0.7rem 0.85rem;
+	text-align: left;
+}
+
+/** Error region --------------------------------------------------------- */
+
+.rspc-calculator .rspc-error {
+	background-color: rgba(255, 255, 255, 0.95);
+	border-left: 4px solid #b3202a;
+	border-radius: 8px;
+	color: #8c1620;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.5;
+	margin: 0.85rem 0 0;
+	padding: 0.7rem 0.85rem;
+}
+
+/** Responsive ----------------------------------------------------------- */
+
+@container (max-width: 900px) {
+	.rspc-calculator .rspc-calculator__columns {
+		grid-template-columns: 1fr;
+	}
+
+	.rspc-calculator .rspc-calculator__aside {
+		position: static;
+	}
+}
+
+@media screen and (max-width: 900px) {
+	.rspc-calculator .rspc-calculator__columns {
+		grid-template-columns: 1fr;
+	}
+
+	.rspc-calculator .rspc-calculator__aside {
+		position: static;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.rspc-calculator .rspc-calculator__main .rspc-service__label {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 0.7rem;
+	}
+
+	.rspc-calculator .rspc-calculator__main .rspc-service__media {
+		width: 100%;
+	}
+
+	.rspc-calculator .rspc-calculator__main .rspc-service__image {
+		aspect-ratio: 16 / 10;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rspc-calculator .rspc-buy,
+	.rspc-calculator .rspc-quantity__button {
+		transition: none;
+	}
+
+	.rspc-calculator .rspc-buy:hover:not(:disabled) {
+		transform: none;
+	}
+}

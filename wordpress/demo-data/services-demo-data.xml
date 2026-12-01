@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+	Demo data for the Services Pricing Calculator plugin.
+
+	Import with: Tools > Import > WordPress > Run Importer, then upload this
+	file. Tick "Download and import file attachments" to pull in the featured
+	images. Activate the plugin BEFORE importing, so the `services` post type
+	exists and the posts are not skipped.
+
+	Six services are included. The three with the most recent modified dates
+	are the ones the calculator renders:
+
+	  1. Business Website        3499.00   21 days
+	  2. Ecommerce Store         5999.00   30 days
+	  3. Brand and Identity       899.50    7 days   (decimal price)
+
+	The remaining three demonstrate reordering and edge cases:
+
+	  4. Starter Website         1499.00   14 days
+	  5. Custom Web Application 12500.00   45 days   (large value, separators)
+	  6. Technical SEO Audit      450.00    0 days   (renders "on request")
+-->
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>Services Calculator Demo Data</title>
+	<link>https://example.com</link>
+	<description>Demo services for the Services Pricing Calculator plugin</description>
+	<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://example.com</wp:base_site_url>
+	<wp:base_blog_url>https://example.com</wp:base_blog_url>
+
+	<wp:author>
+		<wp:author_id>1</wp:author_id>
+		<wp:author_login><![CDATA[admin]]></wp:author_login>
+		<wp:author_email><![CDATA[admin@example.com]]></wp:author_email>
+		<wp:author_display_name><![CDATA[admin]]></wp:author_display_name>
+		<wp:author_first_name><![CDATA[]]></wp:author_first_name>
+		<wp:author_last_name><![CDATA[]]></wp:author_last_name>
+	</wp:author>
+
+	<generator>https://wordpress.org/?v=6.7</generator>
+
+	<!-- ============================ ATTACHMENTS =========================== -->
+
+	<item>
+		<title><![CDATA[business-website-cover]]></title>
+		<link>https://example.com/business-website-cover/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?attachment_id=2001</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Laptop showing a marketing website]]></excerpt:encoded>
+		<wp:post_id>2001</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-22 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-22 09:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[business-website-cover]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>1002</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:attachment_url><![CDATA[https://picsum.photos/seed/rspcbusiness/1200/750.jpg]]></wp:attachment_url>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Laptop showing a marketing website]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[ecommerce-store-cover]]></title>
+		<link>https://example.com/ecommerce-store-cover/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?attachment_id=2002</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Packed parcels ready for dispatch]]></excerpt:encoded>
+		<wp:post_id>2002</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-22 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-22 09:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[ecommerce-store-cover]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>1003</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:attachment_url><![CDATA[https://picsum.photos/seed/rspcstore/1200/750.jpg]]></wp:attachment_url>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Packed parcels ready for dispatch]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[brand-identity-cover]]></title>
+		<link>https://example.com/brand-identity-cover/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?attachment_id=2003</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Brand colour swatches and typography samples]]></excerpt:encoded>
+		<wp:post_id>2003</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-22 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-22 09:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[brand-identity-cover]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>1004</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:attachment_url><![CDATA[https://picsum.photos/seed/rspcbrand/1200/750.jpg]]></wp:attachment_url>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Brand colour swatches and typography samples]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[starter-website-cover]]></title>
+		<link>https://example.com/starter-website-cover/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?attachment_id=2004</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Simple website layout sketched on paper]]></excerpt:encoded>
+		<wp:post_id>2004</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-22 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-22 09:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[starter-website-cover]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>1001</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:attachment_url><![CDATA[https://picsum.photos/seed/rspcstarter/1200/750.jpg]]></wp:attachment_url>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Simple website layout sketched on paper]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[custom-application-cover]]></title>
+		<link>https://example.com/custom-application-cover/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?attachment_id=2005</guid>
+		<description></description>
+		<content:encoded><![CDATA[]]></content:encoded>
+		<excerpt:encoded><![CDATA[Developer working on application code]]></excerpt:encoded>
+		<wp:post_id>2005</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-22 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-22 09:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-22 09:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[custom-application-cover]]></wp:post_name>
+		<wp:status><![CDATA[inherit]]></wp:status>
+		<wp:post_parent>1005</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[attachment]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:attachment_url><![CDATA[https://picsum.photos/seed/rspcapp/1200/750.jpg]]></wp:attachment_url>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_wp_attachment_image_alt]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Developer working on application code]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- Technical SEO Audit intentionally has no featured image, to show the
+	     card rendering correctly without one. -->
+
+	<!-- ============================= SERVICES ============================= -->
+
+	<item>
+		<title><![CDATA[Business Website]]></title>
+		<link>https://example.com/services/business-website/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1002</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A larger marketing site built around how you actually sell. Custom page templates, a blog, case studies and lead capture, all wired into your CRM so nothing falls through the cracks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Includes up to twelve pages, responsive layouts, on-page SEO groundwork and a half-day handover session with your team.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A larger marketing site with custom templates, a blog, case studies and lead capture wired into your CRM.]]></excerpt:encoded>
+		<wp:post_id>1002</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-10 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-10 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-28 15:40:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-28 15:40:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[business-website]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[3499.00]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[21]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2001]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Ecommerce Store]]></title>
+		<link>https://example.com/services/ecommerce-store/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1003</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A complete online store with product imports, payment and shipping configured, tax rules applied, and abandoned cart recovery switched on from day one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We migrate up to five hundred products, set up your first three collections, and train two members of your team on day-to-day order management.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A complete online store with product imports, payments, shipping, tax rules and abandoned cart recovery.]]></excerpt:encoded>
+		<wp:post_id>1003</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-08 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-08 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-28 12:15:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-28 12:15:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[ecommerce-store]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[5999.00]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[30]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2002]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Brand and Identity Package]]></title>
+		<link>https://example.com/services/brand-and-identity-package/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1004</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A logo suite, colour palette, type scale and a short set of usage rules your team can actually follow, delivered as both source files and a one-page guide.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Two concept directions, two rounds of refinement, and final files in SVG, PNG and PDF.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A logo suite, colour palette, type scale and usage rules, delivered as source files and a one-page guide.]]></excerpt:encoded>
+		<wp:post_id>1004</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-05 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-05 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-27 18:05:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-27 18:05:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[brand-and-identity-package]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[899.50]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[7]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2003]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Starter Website]]></title>
+		<link>https://example.com/services/starter-website/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1001</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A focused five-page site with everything you need to launch: home, about, services, a contact form that actually reaches you, and one landing page for your first campaign.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Built on a lightweight theme, tuned for Core Web Vitals, and handed over with a short screen recording so you can edit it yourself.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A focused five-page site with everything you need to launch, tuned for speed and easy to edit yourself.]]></excerpt:encoded>
+		<wp:post_id>1001</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-01 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-01 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-24 10:20:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-24 10:20:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[starter-website]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[1499.00]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[14]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2004]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Custom Web Application]]></title>
+		<link>https://example.com/services/custom-web-application/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1005</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A bespoke application built around the way your team already works, with the integrations you depend on and a permissions model that matches your org chart.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Discovery workshops, a clickable prototype, staged delivery, automated tests and two weeks of hypercare after launch.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A bespoke application built around your workflow, with the integrations and permissions your team needs.]]></excerpt:encoded>
+		<wp:post_id>1005</wp:post_id>
+		<wp:post_date><![CDATA[2026-10-28 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-10-28 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-21 14:00:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-21 14:00:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[custom-web-application]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[12500.00]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[45]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2005]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Technical SEO Audit]]></title>
+		<link>https://example.com/services/technical-seo-audit/</link>
+		<pubDate>Mon, 01 Dec 2026 09:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://example.com/?post_type=services&#038;p=1006</guid>
+		<description></description>
+		<content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>A crawl of your whole site with findings ranked by the traffic they are costing you, not by how many red warnings a tool produced.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Scheduling depends on crawl size, so delivery is quoted once we have seen the site. This service has no fixed delivery time.</p>
+<!-- /wp:paragraph -->]]></content:encoded>
+		<excerpt:encoded><![CDATA[A full crawl with findings ranked by the traffic they cost you. Scheduling is quoted once we have seen the site.]]></excerpt:encoded>
+		<wp:post_id>1006</wp:post_id>
+		<wp:post_date><![CDATA[2026-10-20 09:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-10-20 09:00:00]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2026-11-18 11:30:00]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2026-11-18 11:30:00]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[technical-seo-audit]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[services]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[base_price]]></wp:meta_key>
+			<wp:meta_value><![CDATA[450.00]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[delivery_time_days]]></wp:meta_key>
+			<wp:meta_value><![CDATA[0]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+</channel>
+</rss>

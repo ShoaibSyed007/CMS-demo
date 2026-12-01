@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Services Pricing Calculator
  * Description:       Registers a Services post type with pricing metadata and renders an interactive, accessible pricing calculator through the [services_calculator] shortcode.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Syed Shoaib Akhtar
@@ -19,7 +19,7 @@ namespace Ropstam\ServicesCalculator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 define( __NAMESPACE__ . '\PLUGIN_FILE', __FILE__ );
 define( __NAMESPACE__ . '\PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once PLUGIN_PATH . 'includes/class-post-type.php';
 require_once PLUGIN_PATH . 'includes/class-meta-fields.php';
 require_once PLUGIN_PATH . 'includes/class-shortcode.php';
 require_once PLUGIN_PATH . 'includes/class-admin-page.php';
+require_once PLUGIN_PATH . 'includes/class-woocommerce.php';
 
 /**
  * Wires the plugin's components to WordPress.
@@ -76,6 +77,13 @@ final class Plugin {
 	private $admin_page;
 
 	/**
+	 * WooCommerce bridge.
+	 *
+	 * @var WooCommerce
+	 */
+	private $woocommerce;
+
+	/**
 	 * Returns the shared plugin instance.
 	 *
 	 * @since 1.0.0
@@ -100,6 +108,7 @@ final class Plugin {
 		$this->meta_fields = new Meta_Fields();
 		$this->shortcode   = new Shortcode();
 		$this->admin_page  = new Admin_Page();
+		$this->woocommerce = new WooCommerce();
 	}
 
 	/**
@@ -113,6 +122,7 @@ final class Plugin {
 		$this->post_type->register_hooks();
 		$this->meta_fields->register_hooks();
 		$this->shortcode->register_hooks();
+		$this->woocommerce->register_hooks();
 
 		if ( is_admin() ) {
 			$this->admin_page->register_hooks();
@@ -132,6 +142,11 @@ final class Plugin {
 	public static function activate() {
 		( new Post_Type() )->register_post_type();
 		( new Meta_Fields() )->register_meta();
+
+		// Provision the carrier product when a store is already present.
+		if ( WooCommerce::is_active() ) {
+			WooCommerce::get_product_id();
+		}
 
 		flush_rewrite_rules();
 	}
