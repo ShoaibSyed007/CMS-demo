@@ -852,3 +852,36 @@
 		transform: none;
 	}
 }
+
+/** ========================================================================
+ *  Alignment
+ *  The `align` shortcode attribute adds the theme's own alignment class, so
+ *  width comes from the theme rather than being hard-coded here. These rules
+ *  only cover what the theme cannot know about.
+ *  ===================================================================== */
+
+/* Full-bleed would otherwise run the panel into the viewport edges. */
+.rspc-calculator.alignfull {
+	padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/*
+ * Classic themes often style .alignwide but not on arbitrary elements, and
+ * some style nothing at all. Where the theme provides no wide width the
+ * calculator simply stays at its inherited width, which is the safe result.
+ */
+
+/* With the extra room a wide layout affords, let the panel breathe. */
+@container (min-width: 1000px) {
+	.rspc-calculator .rspc-calculator__columns {
+		gap: 1.75rem;
+	}
+
+	.rspc-calculator .rspc-panel {
+		padding: 1.6rem;
+	}
+
+	.rspc-calculator .rspc-calculator__main .rspc-service__media {
+		width: 112px;
+	}
+}

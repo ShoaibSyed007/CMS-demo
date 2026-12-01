@@ -287,6 +287,23 @@ class Admin_Page {
 						<td><code><?php esc_html_e( 'Build your package', 'services-calculator' ); ?></code></td>
 						<td><?php esc_html_e( 'The heading shown above the calculator.', 'services-calculator' ); ?></td>
 					</tr>
+					<tr>
+						<td><code>subheading</code></td>
+						<td><em><?php esc_html_e( 'a short explainer', 'services-calculator' ); ?></em></td>
+						<td><?php esc_html_e( 'The line under the heading. Pass an empty value to hide it.', 'services-calculator' ); ?></td>
+					</tr>
+					<tr>
+						<td><code>eyebrow</code></td>
+						<td><code><?php esc_html_e( 'Pricing calculator', 'services-calculator' ); ?></code></td>
+						<td><?php esc_html_e( 'The small label above the heading. Pass an empty value to hide it.', 'services-calculator' ); ?></td>
+					</tr>
+					<tr>
+						<td><code>align</code></td>
+						<td><code>wide</code></td>
+						<td>
+							<?php esc_html_e( 'How much width the calculator takes. "wide" uses your theme\'s wide width, which the two column layout needs; "full" spans the window; "content" keeps it inside the normal text column.', 'services-calculator' ); ?>
+						</td>
+					</tr>
 				</tbody>
 			</table>
 

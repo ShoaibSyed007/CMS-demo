@@ -231,6 +231,33 @@ class Shortcode {
 	}
 
 	/**
+	 * Maps the `align` attribute to a block alignment class.
+	 *
+	 * Block themes constrain `.entry-content` children to the content width,
+	 * which is commonly 650px — too narrow for two columns. Opting into the
+	 * theme's own wide width keeps the layout readable without the plugin
+	 * hard-coding a width or breaking out of the content area. The class is
+	 * inert in themes that do not style it, so nothing breaks either way.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param string $align One of wide, full or content.
+	 * @return string Class to append, including a leading space, or ''.
+	 */
+	public static function align_class( $align ) {
+		switch ( strtolower( trim( (string) $align ) ) ) {
+			case 'full':
+				return ' alignfull';
+			case 'content':
+			case 'none':
+			case '':
+				return '';
+			default:
+				return ' alignwide';
+		}
+	}
+
+	/**
 	 * Returns the configurable add-ons.
 	 *
 	 * Add-on pricing is kept entirely separate from a service's base price:
@@ -353,6 +380,7 @@ class Shortcode {
 				'heading'    => __( 'Build your package', 'services-calculator' ),
 				'subheading' => __( 'Choose the service that fits, add any extras you need, and see your total update as you go.', 'services-calculator' ),
 				'eyebrow'    => __( 'Pricing calculator', 'services-calculator' ),
+				'align'      => 'wide',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::TAG
@@ -361,12 +389,14 @@ class Shortcode {
 		$this->enqueue_assets();
 		++$this->instance;
 
+		$align_class = self::align_class( $atts['align'] );
+
 		$query = self::query_services();
 
 		ob_start();
 
 		if ( ! $query->have_posts() ) {
-			$this->render_empty_state( $atts['heading'] );
+			$this->render_empty_state( $atts['heading'], self::align_class( $atts['align'] ) );
 
 			return (string) ob_get_clean();
 		}
@@ -379,7 +409,7 @@ class Shortcode {
 		$cart_nonce = $woo_active ? wp_create_nonce( WooCommerce::NONCE_ACTION ) : '';
 		?>
 		<div
-			class="rspc-calculator"
+			class="rspc-calculator<?php echo esc_attr( $align_class ); ?>"
 			data-rspc-calculator
 			data-currency-symbol="<?php echo esc_attr( $currency['symbol'] ); ?>"
 			data-currency-position="<?php echo esc_attr( $currency['position'] ); ?>"
@@ -672,9 +702,9 @@ class Shortcode {
 	 * @param string $heading Section heading.
 	 * @return void
 	 */
-	private function render_empty_state( $heading ) {
+	private function render_empty_state( $heading, $align_class = '' ) {
 		?>
-		<div class="rspc-calculator rspc-calculator--empty">
+		<div class="rspc-calculator rspc-calculator--empty<?php echo esc_attr( $align_class ); ?>">
 			<h2 class="rspc-calculator__heading"><?php echo esc_html( $heading ); ?></h2>
 			<p class="rspc-empty">
 				<?php esc_html_e( 'No services are available just yet. Please check back soon.', 'services-calculator' ); ?>
