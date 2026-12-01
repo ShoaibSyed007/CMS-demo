@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Services Pricing Calculator
  * Description:       Registers a Services post type with pricing metadata and renders an interactive, accessible pricing calculator through the [services_calculator] shortcode.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Syed Shoaib Akhtar
@@ -19,7 +19,7 @@ namespace Ropstam\ServicesCalculator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 
 define( __NAMESPACE__ . '\PLUGIN_FILE', __FILE__ );
 define( __NAMESPACE__ . '\PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
@@ -122,7 +122,16 @@ final class Plugin {
 		$this->post_type->register_hooks();
 		$this->meta_fields->register_hooks();
 		$this->shortcode->register_hooks();
-		$this->woocommerce->register_hooks();
+
+		/*
+		 * WooCommerce must be deferred. Plugins load in alphabetical order, so
+		 * services-calculator runs before woocommerce and class_exists() is
+		 * still false here. Binding at this point silently skipped every
+		 * WooCommerce hook while the front end, which renders much later, saw
+		 * WooCommerce as available and offered a checkout button that posted
+		 * to a dead endpoint.
+		 */
+		add_action( 'plugins_loaded', array( $this->woocommerce, 'register_hooks' ) );
 
 		if ( is_admin() ) {
 			$this->admin_page->register_hooks();

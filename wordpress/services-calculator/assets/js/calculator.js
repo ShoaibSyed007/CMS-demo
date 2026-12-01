@@ -469,17 +469,40 @@
 				credentials: 'same-origin',
 				body: body
 			} )
+				/*
+				 * Read the body as text first. A misconfigured endpoint can
+				 * answer 200 with an empty body, and calling json() on that
+				 * rejects with "Unexpected end of JSON input", which would
+				 * otherwise be shown to the customer verbatim.
+				 */
 				.then( function ( response ) {
-					return response.json().then( function ( payload ) {
-						return { ok: response.ok, payload: payload };
+					return response.text().then( function ( text ) {
+						var payload = null;
+
+						if ( text ) {
+							try {
+								payload = JSON.parse( text );
+							} catch ( error ) {
+								payload = null;
+							}
+						}
+
+						return { ok: response.ok, status: response.status, payload: payload };
 					} );
 				} )
 				.then( function ( result ) {
-					var payload = result.payload || {};
+					var payload = result.payload;
 
-					if ( ! result.ok || ! payload.success || ! payload.data || ! payload.data.redirect ) {
+					if (
+						! result.ok ||
+						! payload ||
+						! payload.success ||
+						! payload.data ||
+						! payload.data.redirect
+					) {
 						var message =
-							( payload.data && payload.data.message ) || i18n.errorGeneric;
+							( payload && payload.data && payload.data.message ) ||
+							i18n.errorGeneric;
 
 						throw new Error( message );
 					}
